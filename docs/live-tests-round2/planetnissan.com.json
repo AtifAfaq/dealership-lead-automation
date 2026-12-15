@@ -1,0 +1,303 @@
+{
+  "id": "08b4f3ae-7d56-47b0-b43d-2fc543673825",
+  "url": "https://www.planetnissan.com/",
+  "dryRun": false,
+  "status": "BLOCKED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:37:03.096Z",
+      "detail": "https://www.planetnissan.com/",
+      "finishedAt": "2026-12-15T20:37:09.759Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:37:09.759Z",
+      "finishedAt": "2026-12-15T20:37:19.347Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:37:19.347Z",
+      "detail": "Vehicle 1: 2026 Nissan Kicks S",
+      "finishedAt": "2026-12-15T20:37:19.347Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:37:19.347Z",
+      "detail": "https://www.planet-nissan.com/inventory/new-2026-nissan-kicks-s-fwd-crossover-3n8ap6be9tl424736/",
+      "finishedAt": "2026-12-15T20:37:23.864Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:37:23.864Z",
+      "finishedAt": "2026-12-15T20:37:39.398Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:37:39.398Z",
+      "finishedAt": "2026-12-15T20:37:40.138Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:37:40.138Z",
+      "finishedAt": "2026-12-15T20:37:46.064Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "FAILED",
+      "startedAt": "2026-12-15T20:37:46.064Z"
+    }
+  ],
+  "createdAt": "2026-12-15T20:37:02.882Z",
+  "result": {
+    "homepageUrl": "https://www.planetnissan.com/",
+    "inventoryCandidates": [
+      "https://www.planet-nissan.com/new-vehicles/",
+      "https://www.planet-nissan.com/new-vehicles/cars/",
+      "https://www.planet-nissan.com/new-vehicles/altima/",
+      "https://www.planet-nissan.com/new-vehicles/sentra/",
+      "https://www.planet-nissan.com/new-vehicles/versa/"
+    ],
+    "finalHomepageUrl": "https://www.planet-nissan.com/",
+    "dealerName": "Planet Nissan",
+    "dealerZip": "89149",
+    "inventoryUrl": "https://www.planet-nissan.com/new-vehicles/",
+    "vehicle": {
+      "title": "NEW 2026 Nissan Kicks S",
+      "url": "https://www.planet-nissan.com/inventory/new-2026-nissan-kicks-s-fwd-crossover-3n8ap6be9tl424736/",
+      "vin": "3N8AP6BE9TL424736",
+      "stockNumber": "64590",
+      "price": "$24,915",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.planet-nissan.com/inventory/new-2026-nissan-kicks-s-fwd-crossover-3n8ap6be9tl424736/",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"Contact Us\" with fields: firstName, lastName, email, comments (score 75)",
+      "formLocation": "on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "First Name*",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "Last Name*",
+          "value": "Lead"
+        },
+        {
+          "role": "email",
+          "name": "Email*",
+          "value": "test@gmail.com"
+        },
+        {
+          "role": "comments",
+          "name": "Message*",
+          "value": "Hello, I am interested in this vehicle. Please confirm availability. (Automated test inquiry)"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://www.planet-nissan.com/contact-us/",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "submissionState": "REQUEST_ACCEPTED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": false,
+      "evidence": [
+        {
+          "kind": "FORM_REPLACED",
+          "detail": "The inquiry form was hidden or replaced after submit",
+          "strong": false
+        },
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://www.planet-nissan.com/contact-us/ -> HTTP 200",
+          "strong": false
+        },
+        {
+          "kind": "ERROR_TEXT",
+          "detail": "There is an error with the reCAPTCHA. Please try again.",
+          "strong": false
+        }
+      ]
+    },
+    "blocker": {
+      "kind": "CAPTCHA",
+      "detail": "A CAPTCHA challenge (site reported a CAPTCHA failure: \"There is an error with the reCAPTCHA. Please try again.\") appeared after submit, so the inquiry could not be completed.",
+      "url": "https://www.planet-nissan.com/contact-us/"
+    },
+    "error": "A CAPTCHA challenge (site reported a CAPTCHA failure: \"There is an error with the reCAPTCHA. Please try again.\") appeared after submit, so the inquiry could not be completed."
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/08b4f3ae-7d56-47b0-b43d-2fc543673825/01-homepage.png",
+      "takenAt": "2026-12-15T20:37:08.974Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/08b4f3ae-7d56-47b0-b43d-2fc543673825/02-inventory.png",
+      "takenAt": "2026-12-15T20:37:19.346Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/08b4f3ae-7d56-47b0-b43d-2fc543673825/03-vehicle-details.png",
+      "takenAt": "2026-12-15T20:37:23.864Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/08b4f3ae-7d56-47b0-b43d-2fc543673825/04-form-filled.png",
+      "takenAt": "2026-12-15T20:37:40.138Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/08b4f3ae-7d56-47b0-b43d-2fc543673825/05-after-submit.png",
+      "takenAt": "2026-12-15T20:37:46.804Z"
+    },
+    {
+      "stage": "failure",
+      "file": "06-failure.png",
+      "url": "/artifacts/08b4f3ae-7d56-47b0-b43d-2fc543673825/06-failure.png",
+      "takenAt": "2026-12-15T20:37:46.965Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T20:37:03.096Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.planetnissan.com/"
+    },
+    {
+      "at": "2026-12-15T20:37:09.759Z",
+      "level": "info",
+      "message": "Dealer: Planet Nissan, ZIP: 89149"
+    },
+    {
+      "at": "2026-12-15T20:37:09.759Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T20:37:09.782Z",
+      "level": "info",
+      "message": "Found 332 links on homepage"
+    },
+    {
+      "at": "2026-12-15T20:37:09.792Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.planet-nissan.com/new-vehicles/ (205), https://www.planet-nissan.com/new-vehicles/cars/ (45), https://www.planet-nissan.com/new-vehicles/altima/ (45), https://www.planet-nissan.com/new-vehicles/sentra/ (45), https://www.planet-nissan.com/new-vehicles/versa/ (45)"
+    },
+    {
+      "at": "2026-12-15T20:37:09.793Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.planet-nissan.com/new-vehicles/ (link, score 205)"
+    },
+    {
+      "at": "2026-12-15T20:37:18.943Z",
+      "level": "info",
+      "message": "Inventory page https://www.planet-nissan.com/new-vehicles/ lists 20 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T20:37:19.347Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 20 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T20:37:19.347Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2026 Nissan Kicks S"
+    },
+    {
+      "at": "2026-12-15T20:37:19.347Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.planet-nissan.com/inventory/new-2026-nissan-kicks-s-fwd-crossover-3n8ap6be9tl424736/"
+    },
+    {
+      "at": "2026-12-15T20:37:23.864Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T20:37:37.688Z",
+      "level": "info",
+      "message": "Found 1 inquiry button(s): \"Contact Us\""
+    },
+    {
+      "at": "2026-12-15T20:37:37.718Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"Contact Us\""
+    },
+    {
+      "at": "2026-12-15T20:37:39.397Z",
+      "level": "info",
+      "message": "Inquiry form: \"Contact Us\" with fields: firstName, lastName, email, comments (score 75) (on page)"
+    },
+    {
+      "at": "2026-12-15T20:37:39.398Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T20:37:39.982Z",
+      "level": "info",
+      "message": "Filled 4 field(s)"
+    },
+    {
+      "at": "2026-12-15T20:37:40.138Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T20:37:40.144Z",
+      "level": "info",
+      "message": "Submit button: \"Send your message\""
+    },
+    {
+      "at": "2026-12-15T20:37:46.064Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T20:37:46.965Z",
+      "level": "warn",
+      "message": "BLOCKED: A CAPTCHA challenge (site reported a CAPTCHA failure: \"There is an error with the reCAPTCHA. Please try again.\") appeared after submit, so the inquiry could not be completed."
+    },
+    {
+      "at": "2026-12-15T20:37:47.008Z",
+      "level": "info",
+      "message": "Finished with status BLOCKED / outcome BLOCKED in 44.1s"
+    }
+  ],
+  "startedAt": "2026-12-15T20:37:02.882Z",
+  "outcome": "BLOCKED",
+  "finishedAt": "2026-12-15T20:37:47.008Z",
+  "durationMs": 44120
+}

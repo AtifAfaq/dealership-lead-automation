@@ -1,0 +1,324 @@
+{
+  "id": "57d10248-8ae0-49bb-a92c-14301a7709b0",
+  "url": "https://www.halleenkia.com/",
+  "dryRun": false,
+  "status": "COMPLETED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:33:03.171Z",
+      "detail": "https://www.halleenkia.com/",
+      "finishedAt": "2026-12-15T20:33:05.024Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:33:05.024Z",
+      "finishedAt": "2026-12-15T20:33:23.770Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:33:23.771Z",
+      "detail": "Vehicle 1: 2027 Kia K5 GT Mileage 12",
+      "finishedAt": "2026-12-15T20:33:23.771Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:33:23.771Z",
+      "detail": "https://www.kianortholmsted.com/vehicle/New/2027/Kia/K5/KNAG44J87V5561284/",
+      "finishedAt": "2026-12-15T20:33:35.588Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:33:35.588Z",
+      "finishedAt": "2026-12-15T20:33:42.198Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:33:42.198Z",
+      "finishedAt": "2026-12-15T20:33:42.700Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:33:42.700Z",
+      "finishedAt": "2026-12-15T20:33:48.014Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:33:48.014Z",
+      "detail": "Confirmed: A team member at Halleen Kia will be in touch with you shortly.",
+      "finishedAt": "2026-12-15T20:33:48.217Z"
+    }
+  ],
+  "createdAt": "2026-12-15T20:33:02.993Z",
+  "result": {
+    "homepageUrl": "https://www.halleenkia.com/",
+    "inventoryCandidates": [
+      "https://www.kianortholmsted.com/new-vehicles/",
+      "https://www.kianortholmsted.com/new-vehicles/?make=Kia&body=Sedan",
+      "https://www.kianortholmsted.com/new-vehicles/?make=Kia&model=K4",
+      "https://www.kianortholmsted.com/new-vehicles/?make=Kia&model=K4%20Hatchback",
+      "https://www.kianortholmsted.com/new-vehicles/?make=Kia&model=K5"
+    ],
+    "finalHomepageUrl": "https://www.kianortholmsted.com/",
+    "dealerName": "Halleen Kia",
+    "dealerZip": "44070",
+    "inventoryUrl": "https://www.kianortholmsted.com/new-vehicles/",
+    "vehicle": {
+      "title": "New 2027 Kia K5 GT",
+      "url": "https://www.kianortholmsted.com/vehicle/New/2027/Kia/K5/KNAG44J87V5561284/",
+      "vin": "KNAG44J87V5561284",
+      "stockNumber": "V5561284",
+      "price": "$40,578",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.kianortholmsted.com/vehicle/New/2027/Kia/K5/KNAG44J87V5561284/",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"Check Availability - VDP\" with fields: firstName, lastName, email, phone, comments (score 110)",
+      "formLocation": "on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "First",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "Last",
+          "value": "Lead"
+        },
+        {
+          "role": "email",
+          "name": "Enter Your Email *",
+          "value": "test@gmail.com"
+        },
+        {
+          "role": "phone",
+          "name": "Enter Your Phone Number",
+          "value": "847-654-3210"
+        },
+        {
+          "role": "comments",
+          "name": "Comments",
+          "value": "Hello, I am interested in this vehicle. Please confirm availability. (Automated test inquiry)"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://www.kianortholmsted.com/vehicle/New/2027/Kia/K5/KNAG44J87V5561284/",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "submissionState": "CONFIRMED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": true,
+      "message": "A team member at Halleen Kia will be in touch with you shortly.",
+      "evidence": [
+        {
+          "kind": "FORM_REPLACED",
+          "detail": "The inquiry form was hidden or replaced after submit",
+          "strong": false
+        },
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://www.kianortholmsted.com/vehicle/New/2027/Kia/K5/KNAG44J87V5561284/ -> HTTP 200",
+          "strong": false
+        },
+        {
+          "kind": "CONFIRMATION_URL",
+          "detail": "Navigated to https://www.kianortholmsted.com/thank-you-check-availability-vdp/?leadid=2791&title=Check+Availability+-+VDP&vin=KNAG44J87V5561284&yr=2027&make=Kia&model=K5",
+          "strong": false
+        },
+        {
+          "kind": "CONFIRMATION_TEXT",
+          "detail": "A team member at Halleen Kia will be in touch with you shortly.",
+          "strong": true
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/57d10248-8ae0-49bb-a92c-14301a7709b0/01-homepage.png",
+      "takenAt": "2026-12-15T20:33:04.992Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/57d10248-8ae0-49bb-a92c-14301a7709b0/02-inventory.png",
+      "takenAt": "2026-12-15T20:33:23.770Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/57d10248-8ae0-49bb-a92c-14301a7709b0/03-vehicle-details.png",
+      "takenAt": "2026-12-15T20:33:35.587Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/57d10248-8ae0-49bb-a92c-14301a7709b0/04-form-filled.png",
+      "takenAt": "2026-12-15T20:33:42.700Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/57d10248-8ae0-49bb-a92c-14301a7709b0/05-after-submit.png",
+      "takenAt": "2026-12-15T20:33:48.216Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T20:33:03.171Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.halleenkia.com/"
+    },
+    {
+      "at": "2026-12-15T20:33:05.024Z",
+      "level": "info",
+      "message": "Dealer: Halleen Kia, ZIP: 44070"
+    },
+    {
+      "at": "2026-12-15T20:33:05.024Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T20:33:05.028Z",
+      "level": "info",
+      "message": "Found 20 links on homepage"
+    },
+    {
+      "at": "2026-12-15T20:33:05.031Z",
+      "level": "warn",
+      "message": "No inventory link scored high enough on the homepage; checking sitemap.xml"
+    },
+    {
+      "at": "2026-12-15T20:33:05.315Z",
+      "level": "info",
+      "message": "Homepage looks like a dealer-group landing page; following location link https://www.kianortholmsted.com/"
+    },
+    {
+      "at": "2026-12-15T20:33:14.121Z",
+      "level": "info",
+      "message": "Dealer: Halleen Kia, ZIP: 44070"
+    },
+    {
+      "at": "2026-12-15T20:33:14.127Z",
+      "level": "info",
+      "message": "Found 174 links on homepage"
+    },
+    {
+      "at": "2026-12-15T20:33:14.129Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.kianortholmsted.com/new-vehicles/ (165), https://www.kianortholmsted.com/new-vehicles/?make=Kia&body=Sedan (45), https://www.kianortholmsted.com/new-vehicles/?make=Kia&model=K4 (45), https://www.kianortholmsted.com/new-vehicles/?make=Kia&model=K4%20Hatchback (45), https://www.kianortholmsted.com/new-vehicles/?make=Kia&model=K5 (45)"
+    },
+    {
+      "at": "2026-12-15T20:33:14.129Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.kianortholmsted.com/new-vehicles/ (link, score 165)"
+    },
+    {
+      "at": "2026-12-15T20:33:23.453Z",
+      "level": "info",
+      "message": "Inventory page https://www.kianortholmsted.com/new-vehicles/ lists 24 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T20:33:23.771Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 24 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T20:33:23.771Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2027 Kia K5 GT Mileage 12"
+    },
+    {
+      "at": "2026-12-15T20:33:23.771Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.kianortholmsted.com/vehicle/New/2027/Kia/K5/KNAG44J87V5561284/"
+    },
+    {
+      "at": "2026-12-15T20:33:35.588Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T20:33:40.880Z",
+      "level": "info",
+      "message": "Found 3 inquiry button(s): \"CHECK AVAILABILITY\", \"Contact Us\", \"SCHEDULE TEST DRIVE\""
+    },
+    {
+      "at": "2026-12-15T20:33:40.884Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"CHECK AVAILABILITY\""
+    },
+    {
+      "at": "2026-12-15T20:33:42.198Z",
+      "level": "info",
+      "message": "Inquiry form: \"Check Availability - VDP\" with fields: firstName, lastName, email, phone, comments (score 110) (on page)"
+    },
+    {
+      "at": "2026-12-15T20:33:42.198Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T20:33:42.625Z",
+      "level": "info",
+      "message": "Filled 5 field(s)"
+    },
+    {
+      "at": "2026-12-15T20:33:42.700Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T20:33:42.704Z",
+      "level": "info",
+      "message": "Submit button: \"Check Availability\""
+    },
+    {
+      "at": "2026-12-15T20:33:48.014Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T20:33:48.216Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation - Confirmed: A team member at Halleen Kia will be in touch with you shortly."
+    },
+    {
+      "at": "2026-12-15T20:33:48.235Z",
+      "level": "info",
+      "message": "Finished with status COMPLETED / outcome SUCCESS in 45.2s"
+    }
+  ],
+  "startedAt": "2026-12-15T20:33:02.994Z",
+  "outcome": "SUCCESS",
+  "finishedAt": "2026-12-15T20:33:48.235Z",
+  "durationMs": 45235
+}

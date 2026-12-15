@@ -1,0 +1,283 @@
+{
+  "id": "482f2a2f-80ca-49f5-beda-14e2e8fff8a7",
+  "url": "https://www.jeffwylerchevrolet.com/",
+  "dryRun": false,
+  "status": "COMPLETED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:37:49.366Z",
+      "detail": "https://www.jeffwylerchevrolet.com/",
+      "finishedAt": "2026-12-15T20:37:58.791Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:37:58.791Z",
+      "finishedAt": "2026-12-15T20:38:03.700Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:38:03.700Z",
+      "detail": "Vehicle 1: 2025 Nissan Versa details",
+      "finishedAt": "2026-12-15T20:38:03.700Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:38:03.700Z",
+      "detail": "https://wyler.com/inventory/New-2025-Nissan-Versa-1_6_SV-3N1CN8EV4SL888889-2901",
+      "finishedAt": "2026-12-15T20:38:10.516Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:38:10.516Z",
+      "finishedAt": "2026-12-15T20:38:10.615Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:38:10.615Z",
+      "finishedAt": "2026-12-15T20:38:11.749Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:38:11.749Z",
+      "finishedAt": "2026-12-15T20:38:33.009Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:38:33.009Z",
+      "detail": "No reliable confirmation detected",
+      "finishedAt": "2026-12-15T20:38:33.169Z"
+    }
+  ],
+  "createdAt": "2026-12-15T20:37:49.183Z",
+  "result": {
+    "homepageUrl": "https://www.jeffwylerchevrolet.com/",
+    "inventoryCandidates": [
+      "https://wyler.com/collections/new-inventory",
+      "https://wyler.com/cars/new-vehicles-under-30000",
+      "https://wyler.com/inventory?filters=%7B%22sortBy%22%3A%7B%22option%22%3A%7B%22label%22%3A%22Price%22%2C%22value%22%3A%22price%22%2C%22type%22%3A%22value%22%7D%2C%22direction%22%3A%22asc%22%7D%2C%22appliedFilters%22%3A%7B%22car_condition%22%3A%7B%22value%22%3A%7B%22New%22%3Atrue%7D%7D%7D%7D",
+      "https://wyler.com/collections/new-trucks",
+      "https://wyler.com/collections/new-cars"
+    ],
+    "finalHomepageUrl": "https://wyler.com/chevrolet?filters=%7B%22sortBy%22%3A%7B%22option%22%3A%7B%22label%22%3A%22Price%22%2C%22value%22%3A%22price%22%2C%22type%22%3A%22value%22%7D%2C%22direction%22%3A%22asc%22%7D%2C%22appliedFilters%22%3A%7B%7D%7D",
+    "dealerName": "Jeff Wyler Automotive Family",
+    "dealerZip": "45150",
+    "inventoryUrl": "https://wyler.com/collections/new-inventory",
+    "vehicle": {
+      "title": "2025 Nissan® Versa",
+      "url": "https://wyler.com/inventory/New-2025-Nissan-Versa-1_6_SV-3N1CN8EV4SL888889-2901",
+      "vin": "3N1CN8EV4SL888889",
+      "stockNumber": "11671510",
+      "price": "$23,050",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://wyler.com/inventory/New-2025-Nissan-Versa-1_6_SV-3N1CN8EV4SL888889-2901",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"untitled form\" with fields: firstName, lastName, phone, email (score 75)",
+      "formLocation": "on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "First Name",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "Last Name",
+          "value": "Lead"
+        },
+        {
+          "role": "phone",
+          "name": "Phone Number",
+          "value": "(847) 654-3210"
+        },
+        {
+          "role": "email",
+          "name": "Email Address",
+          "value": "test@gmail.com"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://p.api.orb.ee/leads/submit",
+          "method": "POST",
+          "status": 202
+        },
+        {
+          "url": "https://bronco.app.ridemotive.com/dealers/2901/lead_email",
+          "method": "POST",
+          "status": 422
+        }
+      ],
+      "submissionState": "REQUEST_ACCEPTED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": false,
+      "evidence": [
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://p.api.orb.ee/leads/submit -> HTTP 202",
+          "strong": false
+        },
+        {
+          "kind": "ERROR_TEXT",
+          "detail": "POST https://bronco.app.ridemotive.com/dealers/2901/lead_email -> HTTP 422",
+          "strong": false
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/482f2a2f-80ca-49f5-beda-14e2e8fff8a7/01-homepage.png",
+      "takenAt": "2026-12-15T20:37:58.595Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/482f2a2f-80ca-49f5-beda-14e2e8fff8a7/02-inventory.png",
+      "takenAt": "2026-12-15T20:38:03.700Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/482f2a2f-80ca-49f5-beda-14e2e8fff8a7/03-vehicle-details.png",
+      "takenAt": "2026-12-15T20:38:10.516Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/482f2a2f-80ca-49f5-beda-14e2e8fff8a7/04-form-filled.png",
+      "takenAt": "2026-12-15T20:38:11.749Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/482f2a2f-80ca-49f5-beda-14e2e8fff8a7/05-after-submit.png",
+      "takenAt": "2026-12-15T20:38:33.169Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T20:37:49.366Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.jeffwylerchevrolet.com/"
+    },
+    {
+      "at": "2026-12-15T20:37:58.791Z",
+      "level": "info",
+      "message": "Dealer: Jeff Wyler Automotive Family, ZIP: 45150"
+    },
+    {
+      "at": "2026-12-15T20:37:58.791Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T20:37:58.810Z",
+      "level": "info",
+      "message": "Found 66 links on homepage"
+    },
+    {
+      "at": "2026-12-15T20:37:58.822Z",
+      "level": "info",
+      "message": "Inventory candidates: https://wyler.com/collections/new-inventory (160), https://wyler.com/cars/new-vehicles-under-30000 (120), https://wyler.com/inventory?filters=%7B%22sortBy%22%3A%7B%22option%22%3A%7B%22label%22%3A%22Price%22%2C%22value%22%3A%22price%22%2C%22type%22%3A%22value%22%7D%2C%22direction%22%3A%22asc%22%7D%2C%22appliedFilters%22%3A%7B%22car_condition%22%3A%7B%22value%22%3A%7B%22New%22%3Atrue%7D%7D%7D%7D (50), https://wyler.com/collections/new-trucks (45), https://wyler.com/collections/new-cars (45)"
+    },
+    {
+      "at": "2026-12-15T20:37:58.822Z",
+      "level": "info",
+      "message": "Trying inventory page https://wyler.com/collections/new-inventory (link, score 160)"
+    },
+    {
+      "at": "2026-12-15T20:38:03.394Z",
+      "level": "info",
+      "message": "Inventory page https://wyler.com/collections/new-inventory lists 4 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T20:38:03.700Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 4 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T20:38:03.700Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2025 Nissan Versa details"
+    },
+    {
+      "at": "2026-12-15T20:38:03.700Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://wyler.com/inventory/New-2025-Nissan-Versa-1_6_SV-3N1CN8EV4SL888889-2901"
+    },
+    {
+      "at": "2026-12-15T20:38:10.516Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T20:38:10.614Z",
+      "level": "info",
+      "message": "Inquiry form: \"untitled form\" with fields: firstName, lastName, phone, email (score 75) (on page)"
+    },
+    {
+      "at": "2026-12-15T20:38:10.615Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T20:38:11.309Z",
+      "level": "info",
+      "message": "Filled 4 field(s)"
+    },
+    {
+      "at": "2026-12-15T20:38:11.749Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T20:38:11.759Z",
+      "level": "info",
+      "message": "Submit button: \"Check Availability\""
+    },
+    {
+      "at": "2026-12-15T20:38:33.009Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T20:38:33.169Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation - No reliable confirmation detected"
+    },
+    {
+      "at": "2026-12-15T20:38:33.202Z",
+      "level": "info",
+      "message": "Finished with status COMPLETED / outcome NO_CONFIRMATION in 44.0s"
+    }
+  ],
+  "startedAt": "2026-12-15T20:37:49.183Z",
+  "outcome": "NO_CONFIRMATION",
+  "finishedAt": "2026-12-15T20:38:33.202Z",
+  "durationMs": 44013
+}

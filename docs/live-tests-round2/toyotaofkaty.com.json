@@ -1,0 +1,309 @@
+{
+  "id": "6c2d9663-ed4c-4259-9cc3-65eaf80689e5",
+  "url": "https://www.toyotaofkaty.com/",
+  "dryRun": false,
+  "status": "COMPLETED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:31:20.427Z",
+      "detail": "https://www.toyotaofkaty.com/",
+      "finishedAt": "2026-12-15T20:31:31.986Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:31:31.986Z",
+      "finishedAt": "2026-12-15T20:31:37.393Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:31:37.393Z",
+      "detail": "Vehicle 1: 2027 Toyota Corolla LE",
+      "finishedAt": "2026-12-15T20:31:37.394Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:31:37.394Z",
+      "detail": "https://www.toyotaofkaty.com/new-Katy-2027-Toyota-Corolla-LE-5YFB4MDE5VP544212",
+      "finishedAt": "2026-12-15T20:31:44.053Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:31:44.053Z",
+      "finishedAt": "2026-12-15T20:31:50.537Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:31:50.537Z",
+      "finishedAt": "2026-12-15T20:31:50.937Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:31:50.937Z",
+      "finishedAt": "2026-12-15T20:31:58.847Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:31:58.847Z",
+      "detail": "Confirmed: An experienced Internet Manager will contact you shortly",
+      "finishedAt": "2026-12-15T20:31:58.937Z"
+    }
+  ],
+  "createdAt": "2026-12-15T20:31:20.221Z",
+  "result": {
+    "homepageUrl": "https://www.toyotaofkaty.com/",
+    "inventoryCandidates": [
+      "https://www.toyotaofkaty.com/searchnew.aspx",
+      "https://www.toyotaofkaty.com/new-vehicles/new-toyota-vehicles-for-sale-in-katy-tx/",
+      "https://www.toyotaofkaty.com/searchnew.aspx?make=Toyota&model=RAV4",
+      "https://www.toyotaofkaty.com/searchnew.aspx?ModelAndTrim=Tundra!Tundra%20i-FORCE%20MAX",
+      "https://www.toyotaofkaty.com/searchnew.aspx?ModelAndTrim=RAV4"
+    ],
+    "finalHomepageUrl": "https://www.toyotaofkaty.com/",
+    "dealerName": "Toyota of Katy",
+    "dealerZip": "77450",
+    "inventoryUrl": "https://www.toyotaofkaty.com/searchnew.aspx",
+    "vehicle": {
+      "title": "2027 Toyota Corolla LE",
+      "url": "https://www.toyotaofkaty.com/new-Katy-2027-Toyota-Corolla-LE-5YFB4MDE5VP544212",
+      "vin": "5YFB4MDE5VP544212",
+      "stockNumber": "K60041",
+      "price": "$26,282",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.toyotaofkaty.com/new-Katy-2027-Toyota-Corolla-LE-5YFB4MDE5VP544212",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"Confirm Availability\" with fields: firstName, lastName, email, phone, comments (score 115)",
+      "formLocation": "modal dialog on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "*First Name:",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "*Last Name:",
+          "value": "Lead"
+        },
+        {
+          "role": "email",
+          "name": "*Email:",
+          "value": "test@gmail.com"
+        },
+        {
+          "role": "phone",
+          "name": "*Phone:",
+          "value": "847-654-3210"
+        },
+        {
+          "role": "comments",
+          "name": "Comments:",
+          "value": "Hello, I am interested in this vehicle. Please confirm availability. (Automated test inquiry)"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://www.toyotaofkaty.com/api/lead/save/3a8b26bb-e499-4979-8bc0-672bab9e28dc",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "submissionState": "CONFIRMED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": true,
+      "message": "An experienced Internet Manager will contact you shortly",
+      "evidence": [
+        {
+          "kind": "FORM_REPLACED",
+          "detail": "The inquiry form was hidden or replaced after submit",
+          "strong": false
+        },
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://www.toyotaofkaty.com/api/lead/save/3a8b26bb-e499-4979-8bc0-672bab9e28dc -> HTTP 200",
+          "strong": false
+        },
+        {
+          "kind": "CONFIRMATION_TEXT",
+          "detail": "Thank You!",
+          "strong": true
+        },
+        {
+          "kind": "CONFIRMATION_TEXT",
+          "detail": "An experienced Internet Manager will contact you shortly",
+          "strong": true
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/6c2d9663-ed4c-4259-9cc3-65eaf80689e5/01-homepage.png",
+      "takenAt": "2026-12-15T20:31:31.746Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/6c2d9663-ed4c-4259-9cc3-65eaf80689e5/02-inventory.png",
+      "takenAt": "2026-12-15T20:31:37.393Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/6c2d9663-ed4c-4259-9cc3-65eaf80689e5/03-vehicle-details.png",
+      "takenAt": "2026-12-15T20:31:44.052Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/6c2d9663-ed4c-4259-9cc3-65eaf80689e5/04-form-filled.png",
+      "takenAt": "2026-12-15T20:31:50.937Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/6c2d9663-ed4c-4259-9cc3-65eaf80689e5/05-after-submit.png",
+      "takenAt": "2026-12-15T20:31:58.936Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T20:31:20.428Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.toyotaofkaty.com/"
+    },
+    {
+      "at": "2026-12-15T20:31:31.986Z",
+      "level": "info",
+      "message": "Dealer: Toyota of Katy, ZIP: 77450"
+    },
+    {
+      "at": "2026-12-15T20:31:31.986Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T20:31:32.002Z",
+      "level": "info",
+      "message": "Found 358 links on homepage"
+    },
+    {
+      "at": "2026-12-15T20:31:32.010Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.toyotaofkaty.com/searchnew.aspx (240), https://www.toyotaofkaty.com/new-vehicles/new-toyota-vehicles-for-sale-in-katy-tx/ (130), https://www.toyotaofkaty.com/searchnew.aspx?make=Toyota&model=RAV4 (120), https://www.toyotaofkaty.com/searchnew.aspx?ModelAndTrim=Tundra!Tundra%20i-FORCE%20MAX (75), https://www.toyotaofkaty.com/searchnew.aspx?ModelAndTrim=RAV4 (75)"
+    },
+    {
+      "at": "2026-12-15T20:31:32.010Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.toyotaofkaty.com/searchnew.aspx (link, score 240)"
+    },
+    {
+      "at": "2026-12-15T20:31:37.291Z",
+      "level": "info",
+      "message": "Inventory page https://www.toyotaofkaty.com/searchnew.aspx lists 5 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T20:31:37.394Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 5 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T20:31:37.394Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2027 Toyota Corolla LE"
+    },
+    {
+      "at": "2026-12-15T20:31:37.394Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.toyotaofkaty.com/new-Katy-2027-Toyota-Corolla-LE-5YFB4MDE5VP544212"
+    },
+    {
+      "at": "2026-12-15T20:31:44.053Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T20:31:49.355Z",
+      "level": "info",
+      "message": "Found 2 inquiry button(s): \"Confirm Availability\", \"CONTACT US\""
+    },
+    {
+      "at": "2026-12-15T20:31:49.362Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"Confirm Availability\""
+    },
+    {
+      "at": "2026-12-15T20:31:50.537Z",
+      "level": "info",
+      "message": "Inquiry form: \"Confirm Availability\" with fields: firstName, lastName, email, phone, comments (score 115) (modal dialog on page)"
+    },
+    {
+      "at": "2026-12-15T20:31:50.537Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T20:31:50.829Z",
+      "level": "info",
+      "message": "Filled 5 field(s)"
+    },
+    {
+      "at": "2026-12-15T20:31:50.937Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T20:31:50.943Z",
+      "level": "info",
+      "message": "Submit button: \"SUBMIT\""
+    },
+    {
+      "at": "2026-12-15T20:31:57.001Z",
+      "level": "warn",
+      "message": "Submit button is covered or not clickable (locator.click: Timeout 6000ms exceeded.); activating it directly once"
+    },
+    {
+      "at": "2026-12-15T20:31:58.847Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T20:31:58.937Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation - Confirmed: An experienced Internet Manager will contact you shortly"
+    },
+    {
+      "at": "2026-12-15T20:31:58.955Z",
+      "level": "info",
+      "message": "Finished with status COMPLETED / outcome SUCCESS in 38.7s"
+    }
+  ],
+  "startedAt": "2026-12-15T20:31:20.221Z",
+  "outcome": "SUCCESS",
+  "finishedAt": "2026-12-15T20:31:58.955Z",
+  "durationMs": 38728
+}

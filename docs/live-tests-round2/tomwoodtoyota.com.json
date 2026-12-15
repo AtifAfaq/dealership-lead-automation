@@ -1,0 +1,286 @@
+{
+  "id": "9410866f-9e83-4168-aafa-e5295567ae45",
+  "url": "https://www.tomwoodtoyota.com/",
+  "dryRun": false,
+  "status": "COMPLETED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:32:01.611Z",
+      "detail": "https://www.tomwoodtoyota.com/",
+      "finishedAt": "2026-12-15T20:32:10.056Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:32:10.056Z",
+      "finishedAt": "2026-12-15T20:32:18.012Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:32:18.012Z",
+      "detail": "Vehicle 1: 2027 Toyota Corolla LE TSRP",
+      "finishedAt": "2026-12-15T20:32:18.013Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:32:18.013Z",
+      "detail": "https://www.tomwoodtoyota.com/viewdetails/new/5yfb4mde0vp541041/2027-toyota-corolla-4dr-car?type=lease",
+      "finishedAt": "2026-12-15T20:32:25.679Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:32:25.679Z",
+      "finishedAt": "2026-12-15T20:32:33.116Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:32:33.116Z",
+      "finishedAt": "2026-12-15T20:32:34.346Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:32:34.346Z",
+      "finishedAt": "2026-12-15T20:33:00.432Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:33:00.432Z",
+      "detail": "No reliable confirmation detected",
+      "finishedAt": "2026-12-15T20:33:00.501Z"
+    }
+  ],
+  "createdAt": "2026-12-15T20:32:01.435Z",
+  "result": {
+    "homepageUrl": "https://www.tomwoodtoyota.com/",
+    "inventoryCandidates": [
+      "https://www.tomwoodtoyota.com/inventory/new",
+      "https://www.tomwoodtoyota.com/inventory/new/toyota/4runner-i-force-max?years=2026&paymenttype=cash",
+      "https://www.tomwoodtoyota.com/inventory/new/toyota/4runner-i-force-max?years=2027&paymenttype=cash",
+      "https://www.tomwoodtoyota.com/inventory/new/toyota/tundra-i-force-max?years=2026&paymenttype=cash",
+      "https://www.tomwoodtoyota.com/inventory/new/toyota/land-cruiser?years=2027&paymenttype=cash"
+    ],
+    "finalHomepageUrl": "https://www.tomwoodtoyota.com/",
+    "dealerName": "Tom Wood Toyota",
+    "dealerZip": "46075",
+    "inventoryUrl": "https://www.tomwoodtoyota.com/inventory/new",
+    "vehicle": {
+      "title": "2027 Toyota Corolla LE",
+      "url": "https://www.tomwoodtoyota.com/viewdetails/new/5yfb4mde0vp541041/2027-toyota-corolla-4dr-car?type=lease",
+      "vin": "5YFB4MDE0VP541041",
+      "stockNumber": "TN47A331",
+      "price": "$26,748",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.tomwoodtoyota.com/viewdetails/new/5yfb4mde0vp541041/2027-toyota-corolla-4dr-car?type=lease",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"I'm Interested\" with fields: firstName, lastName, email, zip, phone, comments (score 118)",
+      "formLocation": "modal dialog on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "First Name *",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "Last Name *",
+          "value": "Lead"
+        },
+        {
+          "role": "email",
+          "name": "Email *",
+          "value": "test@gmail.com"
+        },
+        {
+          "role": "zip",
+          "name": "ZIP *",
+          "value": "46075"
+        },
+        {
+          "role": "phone",
+          "name": "Phone ‡",
+          "value": "847-654-3210"
+        },
+        {
+          "role": "comments",
+          "name": "How can we help?",
+          "value": "Hello, I am interested in this vehicle. Please confirm availability. (Automated test inquiry)"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [],
+      "submissionState": "SUBMIT_CLICKED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": false,
+      "evidence": []
+    }
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/9410866f-9e83-4168-aafa-e5295567ae45/01-homepage.png",
+      "takenAt": "2026-12-15T20:32:09.950Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/9410866f-9e83-4168-aafa-e5295567ae45/02-inventory.png",
+      "takenAt": "2026-12-15T20:32:18.012Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/9410866f-9e83-4168-aafa-e5295567ae45/03-vehicle-details.png",
+      "takenAt": "2026-12-15T20:32:25.679Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/9410866f-9e83-4168-aafa-e5295567ae45/04-form-filled.png",
+      "takenAt": "2026-12-15T20:32:34.346Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/9410866f-9e83-4168-aafa-e5295567ae45/05-after-submit.png",
+      "takenAt": "2026-12-15T20:33:00.501Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T20:32:01.611Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.tomwoodtoyota.com/"
+    },
+    {
+      "at": "2026-12-15T20:32:10.056Z",
+      "level": "info",
+      "message": "Dealer: Tom Wood Toyota, ZIP: 46075"
+    },
+    {
+      "at": "2026-12-15T20:32:10.056Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T20:32:10.064Z",
+      "level": "info",
+      "message": "Found 140 links on homepage"
+    },
+    {
+      "at": "2026-12-15T20:32:10.069Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.tomwoodtoyota.com/inventory/new (120), https://www.tomwoodtoyota.com/inventory/new/toyota/4runner-i-force-max?years=2026&paymenttype=cash (70), https://www.tomwoodtoyota.com/inventory/new/toyota/4runner-i-force-max?years=2027&paymenttype=cash (70), https://www.tomwoodtoyota.com/inventory/new/toyota/tundra-i-force-max?years=2026&paymenttype=cash (70), https://www.tomwoodtoyota.com/inventory/new/toyota/land-cruiser?years=2027&paymenttype=cash (70)"
+    },
+    {
+      "at": "2026-12-15T20:32:10.069Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.tomwoodtoyota.com/inventory/new (link, score 120)"
+    },
+    {
+      "at": "2026-12-15T20:32:17.947Z",
+      "level": "info",
+      "message": "Inventory page https://www.tomwoodtoyota.com/inventory/new lists 11 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T20:32:18.012Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 11 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T20:32:18.013Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2027 Toyota Corolla LE TSRP"
+    },
+    {
+      "at": "2026-12-15T20:32:18.013Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.tomwoodtoyota.com/viewdetails/new/5yfb4mde0vp541041/2027-toyota-corolla-4dr-car?type=lease"
+    },
+    {
+      "at": "2026-12-15T20:32:25.679Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T20:32:29.711Z",
+      "level": "info",
+      "message": "Found 2 inquiry button(s): \"I'm Interested\", \"Contact Us\""
+    },
+    {
+      "at": "2026-12-15T20:32:29.714Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"I'm Interested\""
+    },
+    {
+      "at": "2026-12-15T20:32:33.116Z",
+      "level": "info",
+      "message": "Inquiry form: \"I'm Interested\" with fields: firstName, lastName, email, zip, phone, comments (score 118) (modal dialog on page)"
+    },
+    {
+      "at": "2026-12-15T20:32:33.116Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T20:32:33.704Z",
+      "level": "info",
+      "message": "Filled 6 field(s)"
+    },
+    {
+      "at": "2026-12-15T20:32:34.346Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T20:32:34.350Z",
+      "level": "info",
+      "message": "Submit button: \"Submit\""
+    },
+    {
+      "at": "2026-12-15T20:32:40.403Z",
+      "level": "warn",
+      "message": "Submit button is covered or not clickable (locator.click: Timeout 6000ms exceeded.); activating it directly once"
+    },
+    {
+      "at": "2026-12-15T20:33:00.432Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T20:33:00.501Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation - No reliable confirmation detected"
+    },
+    {
+      "at": "2026-12-15T20:33:00.517Z",
+      "level": "info",
+      "message": "Finished with status COMPLETED / outcome NO_CONFIRMATION in 59.1s"
+    }
+  ],
+  "startedAt": "2026-12-15T20:32:01.435Z",
+  "outcome": "NO_CONFIRMATION",
+  "finishedAt": "2026-12-15T20:33:00.517Z",
+  "durationMs": 59079
+}

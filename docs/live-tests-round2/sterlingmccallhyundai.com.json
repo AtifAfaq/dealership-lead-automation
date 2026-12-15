@@ -1,0 +1,318 @@
+{
+  "id": "2ad59dd1-882a-403c-85da-d511bc0d6028",
+  "url": "https://www.sterlingmccallhyundai.com/",
+  "dryRun": false,
+  "status": "BLOCKED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:36:19.665Z",
+      "detail": "https://www.sterlingmccallhyundai.com/",
+      "finishedAt": "2026-12-15T20:36:23.661Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:36:23.661Z",
+      "finishedAt": "2026-12-15T20:36:30.457Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:36:30.457Z",
+      "detail": "Vehicle 1: 2026 HYUNDAI ELANTRA SE",
+      "finishedAt": "2026-12-15T20:36:30.457Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:36:30.457Z",
+      "detail": "https://www.group1hyundaisouthwesthouston.com/inventory/new-2026-hyundai-elantra-se-fwd-4dr-car-kmhll4dg3tu331571/",
+      "finishedAt": "2026-12-15T20:36:38.718Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:36:38.718Z",
+      "finishedAt": "2026-12-15T20:36:56.430Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:36:56.430Z",
+      "finishedAt": "2026-12-15T20:36:57.175Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:36:57.175Z",
+      "finishedAt": "2026-12-15T20:36:59.461Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "FAILED",
+      "startedAt": "2026-12-15T20:36:59.461Z"
+    }
+  ],
+  "createdAt": "2026-12-15T20:36:19.490Z",
+  "result": {
+    "homepageUrl": "https://www.sterlingmccallhyundai.com/",
+    "inventoryCandidates": [
+      "https://www.group1hyundaisouthwesthouston.com/new-vehicles/",
+      "https://www.group1hyundaisouthwesthouston.com/new-vehicles/hybrids-electric/",
+      "https://www.group1hyundaisouthwesthouston.com/new-vehicles/tucson/",
+      "https://www.group1hyundaisouthwesthouston.com/new-vehicles/santa-fe/",
+      "https://www.group1hyundaisouthwesthouston.com/new-vehicles/elantra/"
+    ],
+    "finalHomepageUrl": "https://www.group1hyundaisouthwesthouston.com/",
+    "dealerName": "Group 1 Hyundai Southwest Houston",
+    "dealerZip": "77074",
+    "inventoryUrl": "https://www.group1hyundaisouthwesthouston.com/new-vehicles/",
+    "vehicle": {
+      "title": "NEW 2026 HYUNDAI ELANTRA SE FWD 4DR CAR",
+      "url": "https://www.group1hyundaisouthwesthouston.com/inventory/new-2026-hyundai-elantra-se-fwd-4dr-car-kmhll4dg3tu331571/",
+      "vin": "KMHLL4DG3TU331571",
+      "stockNumber": "KMHLL4DG3TU3315",
+      "price": "$24,360",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.group1hyundaisouthwesthouston.com/inventory/new-2026-hyundai-elantra-se-fwd-4dr-car-kmhll4dg3tu331571/",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"Contact Us\" with fields: firstName, lastName, email, phone, contactPreference, zip, comments (score 113)",
+      "formLocation": "on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "First Name*",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "Last Name*",
+          "value": "Lead"
+        },
+        {
+          "role": "email",
+          "name": "Email*",
+          "value": "test@gmail.com"
+        },
+        {
+          "role": "phone",
+          "name": "Phone",
+          "value": "847-654-3210"
+        },
+        {
+          "role": "contactPreference",
+          "name": "Preferred Method of Contact*",
+          "value": "Email"
+        },
+        {
+          "role": "zip",
+          "name": "Zip Code*",
+          "value": "77074"
+        },
+        {
+          "role": "comments",
+          "name": "Comments",
+          "value": "Hello, I am interested in this vehicle. Please confirm availability. (Automated test inquiry)"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://www.group1hyundaisouthwesthouston.com/contact-us/",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "submissionState": "REQUEST_ACCEPTED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": false,
+      "evidence": [
+        {
+          "kind": "FORM_REPLACED",
+          "detail": "The inquiry form was hidden or replaced after submit",
+          "strong": false
+        },
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://www.group1hyundaisouthwesthouston.com/contact-us/ -> HTTP 200",
+          "strong": false
+        },
+        {
+          "kind": "ERROR_TEXT",
+          "detail": "There is an error with the reCAPTCHA. Please try again.",
+          "strong": false
+        }
+      ]
+    },
+    "blocker": {
+      "kind": "CAPTCHA",
+      "detail": "A CAPTCHA challenge (site reported a CAPTCHA failure: \"There is an error with the reCAPTCHA. Please try again.\") appeared after submit, so the inquiry could not be completed.",
+      "url": "https://www.group1hyundaisouthwesthouston.com/contact-us/"
+    },
+    "error": "A CAPTCHA challenge (site reported a CAPTCHA failure: \"There is an error with the reCAPTCHA. Please try again.\") appeared after submit, so the inquiry could not be completed."
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/2ad59dd1-882a-403c-85da-d511bc0d6028/01-homepage.png",
+      "takenAt": "2026-12-15T20:36:23.460Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/2ad59dd1-882a-403c-85da-d511bc0d6028/02-inventory.png",
+      "takenAt": "2026-12-15T20:36:30.457Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/2ad59dd1-882a-403c-85da-d511bc0d6028/03-vehicle-details.png",
+      "takenAt": "2026-12-15T20:36:38.718Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/2ad59dd1-882a-403c-85da-d511bc0d6028/04-form-filled.png",
+      "takenAt": "2026-12-15T20:36:57.175Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/2ad59dd1-882a-403c-85da-d511bc0d6028/05-after-submit.png",
+      "takenAt": "2026-12-15T20:36:59.988Z"
+    },
+    {
+      "stage": "failure",
+      "file": "06-failure.png",
+      "url": "/artifacts/2ad59dd1-882a-403c-85da-d511bc0d6028/06-failure.png",
+      "takenAt": "2026-12-15T20:37:00.284Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T20:36:19.665Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.sterlingmccallhyundai.com/"
+    },
+    {
+      "at": "2026-12-15T20:36:23.661Z",
+      "level": "info",
+      "message": "Dealer: Group 1 Hyundai Southwest Houston, ZIP: 77074"
+    },
+    {
+      "at": "2026-12-15T20:36:23.661Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T20:36:23.686Z",
+      "level": "info",
+      "message": "Found 291 links on homepage"
+    },
+    {
+      "at": "2026-12-15T20:36:23.691Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.group1hyundaisouthwesthouston.com/new-vehicles/ (200), https://www.group1hyundaisouthwesthouston.com/new-vehicles/hybrids-electric/ (45), https://www.group1hyundaisouthwesthouston.com/new-vehicles/tucson/ (40), https://www.group1hyundaisouthwesthouston.com/new-vehicles/santa-fe/ (40), https://www.group1hyundaisouthwesthouston.com/new-vehicles/elantra/ (40)"
+    },
+    {
+      "at": "2026-12-15T20:36:23.692Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.group1hyundaisouthwesthouston.com/new-vehicles/ (link, score 200)"
+    },
+    {
+      "at": "2026-12-15T20:36:30.133Z",
+      "level": "info",
+      "message": "Inventory page https://www.group1hyundaisouthwesthouston.com/new-vehicles/ lists 20 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T20:36:30.457Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 20 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T20:36:30.457Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2026 HYUNDAI ELANTRA SE"
+    },
+    {
+      "at": "2026-12-15T20:36:30.457Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.group1hyundaisouthwesthouston.com/inventory/new-2026-hyundai-elantra-se-fwd-4dr-car-kmhll4dg3tu331571/"
+    },
+    {
+      "at": "2026-12-15T20:36:38.718Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T20:36:54.123Z",
+      "level": "info",
+      "message": "Found 1 inquiry button(s): \"Contact Us\""
+    },
+    {
+      "at": "2026-12-15T20:36:54.135Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"Contact Us\""
+    },
+    {
+      "at": "2026-12-15T20:36:56.429Z",
+      "level": "info",
+      "message": "Inquiry form: \"Contact Us\" with fields: firstName, lastName, email, phone, contactPreference, zip, comments (score 113) (on page)"
+    },
+    {
+      "at": "2026-12-15T20:36:56.430Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T20:36:57.043Z",
+      "level": "info",
+      "message": "Filled 7 field(s)"
+    },
+    {
+      "at": "2026-12-15T20:36:57.175Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T20:36:57.183Z",
+      "level": "info",
+      "message": "Submit button: \"Send\""
+    },
+    {
+      "at": "2026-12-15T20:36:59.461Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T20:37:00.284Z",
+      "level": "warn",
+      "message": "BLOCKED: A CAPTCHA challenge (site reported a CAPTCHA failure: \"There is an error with the reCAPTCHA. Please try again.\") appeared after submit, so the inquiry could not be completed."
+    },
+    {
+      "at": "2026-12-15T20:37:00.313Z",
+      "level": "info",
+      "message": "Finished with status BLOCKED / outcome BLOCKED in 40.8s"
+    }
+  ],
+  "startedAt": "2026-12-15T20:36:19.490Z",
+  "outcome": "BLOCKED",
+  "finishedAt": "2026-12-15T20:37:00.313Z",
+  "durationMs": 40818
+}

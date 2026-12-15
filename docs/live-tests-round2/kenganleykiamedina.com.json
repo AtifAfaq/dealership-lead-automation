@@ -1,0 +1,279 @@
+{
+  "id": "86341697-71fe-4902-8063-77008f65942a",
+  "url": "https://www.kenganleykiamedina.com/",
+  "dryRun": false,
+  "status": "COMPLETED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:34:31.795Z",
+      "detail": "https://www.kenganleykiamedina.com/",
+      "finishedAt": "2026-12-15T20:34:40.461Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:34:40.461Z",
+      "finishedAt": "2026-12-15T20:34:51.420Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:34:51.421Z",
+      "detail": "Vehicle 1: 2027 Kia Telluride S Mileage 4",
+      "finishedAt": "2026-12-15T20:34:51.421Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:34:51.421Z",
+      "detail": "https://www.kenganleykiamedina.com/vehicle/New/2027/Kia/Telluride/5XYPE5S19VG069693/",
+      "finishedAt": "2026-12-15T20:35:04.812Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:35:04.812Z",
+      "finishedAt": "2026-12-15T20:35:05.193Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:35:05.193Z",
+      "finishedAt": "2026-12-15T20:35:05.755Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:35:05.755Z",
+      "finishedAt": "2026-12-15T20:35:08.070Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:35:08.070Z",
+      "detail": "Confirmed: Thank you for your request! A member of our team will be in contact",
+      "finishedAt": "2026-12-15T20:35:08.212Z"
+    }
+  ],
+  "createdAt": "2026-12-15T20:34:31.619Z",
+  "result": {
+    "homepageUrl": "https://www.kenganleykiamedina.com/",
+    "inventoryCandidates": [
+      "https://www.kenganleykiamedina.com/new-vehicles/",
+      "https://www.kenganleykiamedina.com/",
+      "https://www.kenganleykiamedina.com/new-vehicles/?make=Kia&body=Sedan",
+      "https://www.kenganleykiamedina.com/new-vehicles/?make=Kia&model=K4",
+      "https://www.kenganleykiamedina.com/new-vehicles/?make=Kia&model=K4%20Hatchback"
+    ],
+    "finalHomepageUrl": "https://www.kenganleykiamedina.com/",
+    "dealerName": "Ken Ganley Kia Medina",
+    "dealerZip": "44256",
+    "inventoryUrl": "https://www.kenganleykiamedina.com/new-vehicles/",
+    "vehicle": {
+      "title": "New 2027 Kia Telluride S",
+      "url": "https://www.kenganleykiamedina.com/vehicle/New/2027/Kia/Telluride/5XYPE5S19VG069693/",
+      "vin": "5XYPE5S19VG069693",
+      "stockNumber": "27-1952",
+      "price": "$44,755",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.kenganleykiamedina.com/vehicle/New/2027/Kia/Telluride/5XYPE5S19VG069693/",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"untitled form\" with fields: fullName, phone, email (score 80)",
+      "formLocation": "on page",
+      "filledFields": [
+        {
+          "role": "fullName",
+          "name": "Full Name",
+          "value": "Test Lead"
+        },
+        {
+          "role": "phone",
+          "name": "Phone",
+          "value": "(847) 654-3210"
+        },
+        {
+          "role": "email",
+          "name": "Email",
+          "value": "test@gmail.com"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://www.kenganleykiamedina.com/wp/wp-admin/admin-ajax.php",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "submissionState": "CONFIRMED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": true,
+      "message": "Thank you for your request! A member of our team will be in contact",
+      "evidence": [
+        {
+          "kind": "FORM_REPLACED",
+          "detail": "The inquiry form was hidden or replaced after submit",
+          "strong": false
+        },
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://www.kenganleykiamedina.com/wp/wp-admin/admin-ajax.php -> HTTP 200",
+          "strong": false
+        },
+        {
+          "kind": "CONFIRMATION_TEXT",
+          "detail": "Thank you for your request! A member of our team will be in contact",
+          "strong": true
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/86341697-71fe-4902-8063-77008f65942a/01-homepage.png",
+      "takenAt": "2026-12-15T20:34:40.284Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/86341697-71fe-4902-8063-77008f65942a/02-inventory.png",
+      "takenAt": "2026-12-15T20:34:51.420Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/86341697-71fe-4902-8063-77008f65942a/03-vehicle-details.png",
+      "takenAt": "2026-12-15T20:35:04.812Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/86341697-71fe-4902-8063-77008f65942a/04-form-filled.png",
+      "takenAt": "2026-12-15T20:35:05.755Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/86341697-71fe-4902-8063-77008f65942a/05-after-submit.png",
+      "takenAt": "2026-12-15T20:35:08.211Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T20:34:31.795Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.kenganleykiamedina.com/"
+    },
+    {
+      "at": "2026-12-15T20:34:40.460Z",
+      "level": "info",
+      "message": "Dealer: Ken Ganley Kia Medina, ZIP: 44256"
+    },
+    {
+      "at": "2026-12-15T20:34:40.461Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T20:34:40.483Z",
+      "level": "info",
+      "message": "Found 180 links on homepage"
+    },
+    {
+      "at": "2026-12-15T20:34:40.498Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.kenganleykiamedina.com/new-vehicles/ (165), https://www.kenganleykiamedina.com/ (50), https://www.kenganleykiamedina.com/new-vehicles/?make=Kia&body=Sedan (45), https://www.kenganleykiamedina.com/new-vehicles/?make=Kia&model=K4 (45), https://www.kenganleykiamedina.com/new-vehicles/?make=Kia&model=K4%20Hatchback (45)"
+    },
+    {
+      "at": "2026-12-15T20:34:40.499Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.kenganleykiamedina.com/new-vehicles/ (link, score 165)"
+    },
+    {
+      "at": "2026-12-15T20:34:51.024Z",
+      "level": "info",
+      "message": "Inventory page https://www.kenganleykiamedina.com/new-vehicles/ lists 24 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T20:34:51.421Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 24 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T20:34:51.421Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2027 Kia Telluride S Mileage 4"
+    },
+    {
+      "at": "2026-12-15T20:34:51.421Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.kenganleykiamedina.com/vehicle/New/2027/Kia/Telluride/5XYPE5S19VG069693/"
+    },
+    {
+      "at": "2026-12-15T20:35:04.812Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T20:35:05.193Z",
+      "level": "info",
+      "message": "Inquiry form: \"untitled form\" with fields: fullName, phone, email (score 80) (on page)"
+    },
+    {
+      "at": "2026-12-15T20:35:05.193Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T20:35:05.566Z",
+      "level": "info",
+      "message": "Filled 3 field(s)"
+    },
+    {
+      "at": "2026-12-15T20:35:05.755Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T20:35:05.763Z",
+      "level": "info",
+      "message": "Submit button: \"Submit\""
+    },
+    {
+      "at": "2026-12-15T20:35:08.070Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T20:35:08.212Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation - Confirmed: Thank you for your request! A member of our team will be in contact"
+    },
+    {
+      "at": "2026-12-15T20:35:08.270Z",
+      "level": "info",
+      "message": "Finished with status COMPLETED / outcome SUCCESS in 36.6s"
+    }
+  ],
+  "startedAt": "2026-12-15T20:34:31.619Z",
+  "outcome": "SUCCESS",
+  "finishedAt": "2026-12-15T20:35:08.270Z",
+  "durationMs": 36646
+}

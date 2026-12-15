@@ -1,0 +1,298 @@
+{
+  "id": "bb56bfd1-1d73-4f9a-a656-cfb2e5d81556",
+  "url": "https://www.prestonford.com/",
+  "dryRun": false,
+  "status": "COMPLETED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:33:50.454Z",
+      "detail": "https://www.prestonford.com/",
+      "finishedAt": "2026-12-15T20:33:54.304Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:33:54.304Z",
+      "finishedAt": "2026-12-15T20:33:58.526Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:33:58.526Z",
+      "detail": "Vehicle 1: new Hurlock 2026 Ford Bronco+Sport Big+Bend 3FMCR9BN4TRE97604",
+      "finishedAt": "2026-12-15T20:33:58.526Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:33:58.526Z",
+      "detail": "https://www.prestonford.com/new-Hurlock-2026-Ford-Bronco+Sport-Big+Bend-3FMCR9BN4TRE97604",
+      "finishedAt": "2026-12-15T20:34:00.739Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:34:00.739Z",
+      "finishedAt": "2026-12-15T20:34:08.344Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:34:08.344Z",
+      "finishedAt": "2026-12-15T20:34:08.773Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:34:08.773Z",
+      "finishedAt": "2026-12-15T20:34:28.940Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:34:28.940Z",
+      "detail": "No reliable confirmation detected",
+      "finishedAt": "2026-12-15T20:34:29.170Z"
+    }
+  ],
+  "createdAt": "2026-12-15T20:33:50.276Z",
+  "result": {
+    "homepageUrl": "https://www.prestonford.com/",
+    "inventoryCandidates": [
+      "https://www.prestonford.com/searchnew.aspx",
+      "https://www.prestonford.com/searchnew.aspx?yearrange=2025-2025",
+      "https://www.prestonford.com/searchnew.aspx?q=2026%20f-150",
+      "https://www.prestonford.com/searchnew.aspx?q=2026%20explorer%20tremor",
+      "https://www.prestonford.com/searchnew.aspx?make=Ford&model=Maverick"
+    ],
+    "finalHomepageUrl": "https://www.prestonford.com/",
+    "dealerName": "Preston Ford Hurlock",
+    "dealerZip": "21643",
+    "inventoryUrl": "https://www.prestonford.com/searchnew.aspx",
+    "vehicle": {
+      "title": "2026 Ford Bronco Sport Big Bend Hurlock, MD MD",
+      "url": "https://www.prestonford.com/new-Hurlock-2026-Ford-Bronco+Sport-Big+Bend-3FMCR9BN4TRE97604",
+      "vin": "3FMCR9BN4TRE97604",
+      "stockNumber": "Special",
+      "price": "$35,030",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.prestonford.com/new-Hurlock-2026-Ford-Bronco+Sport-Big+Bend-3FMCR9BN4TRE97604",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"Confirm Availability\" with fields: firstName, lastName, email, phone, zip, comments (score 118)",
+      "formLocation": "modal dialog on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "*First Name:",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "*Last Name:",
+          "value": "Lead"
+        },
+        {
+          "role": "email",
+          "name": "*Email:",
+          "value": "test@gmail.com"
+        },
+        {
+          "role": "phone",
+          "name": "Phone:",
+          "value": "847-654-3210"
+        },
+        {
+          "role": "zip",
+          "name": "Zip Code",
+          "value": "21643"
+        },
+        {
+          "role": "comments",
+          "name": "Comments:",
+          "value": "Hello, I am interested in this vehicle. Please confirm availability. (Automated test inquiry)"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://www.prestonford.com/api/lead/save/f77e14c4-afc4-44cc-9073-660ca03d4567",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "submissionState": "REQUEST_ACCEPTED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": false,
+      "evidence": [
+        {
+          "kind": "FORM_REPLACED",
+          "detail": "The inquiry form was hidden or replaced after submit",
+          "strong": false
+        },
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://www.prestonford.com/api/lead/save/f77e14c4-afc4-44cc-9073-660ca03d4567 -> HTTP 200",
+          "strong": false
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/bb56bfd1-1d73-4f9a-a656-cfb2e5d81556/01-homepage.png",
+      "takenAt": "2026-12-15T20:33:54.235Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/bb56bfd1-1d73-4f9a-a656-cfb2e5d81556/02-inventory.png",
+      "takenAt": "2026-12-15T20:33:58.526Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/bb56bfd1-1d73-4f9a-a656-cfb2e5d81556/03-vehicle-details.png",
+      "takenAt": "2026-12-15T20:34:00.739Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/bb56bfd1-1d73-4f9a-a656-cfb2e5d81556/04-form-filled.png",
+      "takenAt": "2026-12-15T20:34:08.773Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/bb56bfd1-1d73-4f9a-a656-cfb2e5d81556/05-after-submit.png",
+      "takenAt": "2026-12-15T20:34:29.170Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T20:33:50.454Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.prestonford.com/"
+    },
+    {
+      "at": "2026-12-15T20:33:54.303Z",
+      "level": "info",
+      "message": "Dealer: Preston Ford Hurlock, ZIP: 21643"
+    },
+    {
+      "at": "2026-12-15T20:33:54.304Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T20:33:54.316Z",
+      "level": "info",
+      "message": "Found 235 links on homepage"
+    },
+    {
+      "at": "2026-12-15T20:33:54.323Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.prestonford.com/searchnew.aspx (185), https://www.prestonford.com/searchnew.aspx?yearrange=2025-2025 (80), https://www.prestonford.com/searchnew.aspx?q=2026%20f-150 (75), https://www.prestonford.com/searchnew.aspx?q=2026%20explorer%20tremor (75), https://www.prestonford.com/searchnew.aspx?make=Ford&model=Maverick (75)"
+    },
+    {
+      "at": "2026-12-15T20:33:54.323Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.prestonford.com/searchnew.aspx (link, score 185)"
+    },
+    {
+      "at": "2026-12-15T20:33:58.441Z",
+      "level": "info",
+      "message": "Inventory page https://www.prestonford.com/searchnew.aspx lists 13 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T20:33:58.526Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 13 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T20:33:58.526Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: new Hurlock 2026 Ford Bronco+Sport Big+Bend 3FMCR9BN4TRE97604"
+    },
+    {
+      "at": "2026-12-15T20:33:58.526Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.prestonford.com/new-Hurlock-2026-Ford-Bronco+Sport-Big+Bend-3FMCR9BN4TRE97604"
+    },
+    {
+      "at": "2026-12-15T20:34:00.739Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T20:34:07.185Z",
+      "level": "info",
+      "message": "Found 2 inquiry button(s): \"Confirm Availability\", \"I'm Interested\""
+    },
+    {
+      "at": "2026-12-15T20:34:07.195Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"Confirm Availability\""
+    },
+    {
+      "at": "2026-12-15T20:34:08.344Z",
+      "level": "info",
+      "message": "Inquiry form: \"Confirm Availability\" with fields: firstName, lastName, email, phone, zip, comments (score 118) (modal dialog on page)"
+    },
+    {
+      "at": "2026-12-15T20:34:08.344Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T20:34:08.690Z",
+      "level": "info",
+      "message": "Filled 6 field(s)"
+    },
+    {
+      "at": "2026-12-15T20:34:08.773Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T20:34:08.777Z",
+      "level": "info",
+      "message": "Submit button: \"Submit\""
+    },
+    {
+      "at": "2026-12-15T20:34:28.940Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T20:34:29.170Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation - No reliable confirmation detected"
+    },
+    {
+      "at": "2026-12-15T20:34:29.201Z",
+      "level": "info",
+      "message": "Finished with status COMPLETED / outcome NO_CONFIRMATION in 38.9s"
+    }
+  ],
+  "startedAt": "2026-12-15T20:33:50.277Z",
+  "outcome": "NO_CONFIRMATION",
+  "finishedAt": "2026-12-15T20:34:29.201Z",
+  "durationMs": 38920
+}

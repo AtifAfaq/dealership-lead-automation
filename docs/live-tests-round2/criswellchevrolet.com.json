@@ -1,0 +1,304 @@
+{
+  "id": "8a88538d-f970-420f-aacf-20bc3d514ea6",
+  "url": "https://www.criswellchevrolet.com/",
+  "dryRun": false,
+  "status": "COMPLETED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:24:47.868Z",
+      "detail": "https://www.criswellchevrolet.com/",
+      "finishedAt": "2026-12-15T20:24:57.543Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:24:57.543Z",
+      "finishedAt": "2026-12-15T20:25:08.130Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:25:08.130Z",
+      "detail": "Vehicle 1: 2026 Chevrolet Trax LT",
+      "finishedAt": "2026-12-15T20:25:08.130Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:25:08.130Z",
+      "detail": "https://www.criswellchevrolet.com/new-Gaithersburg-2026-Chevrolet-Trax-LT-KL77LHEP1TC224548",
+      "finishedAt": "2026-12-15T20:25:17.680Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:25:17.680Z",
+      "finishedAt": "2026-12-15T20:25:28.437Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:25:28.437Z",
+      "finishedAt": "2026-12-15T20:25:29.374Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:25:29.374Z",
+      "finishedAt": "2026-12-15T20:25:31.997Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "DONE",
+      "startedAt": "2026-12-15T20:25:31.997Z",
+      "detail": "Confirmed: An Experienced Internet Manager Will Contact You Shortly",
+      "finishedAt": "2026-12-15T20:25:32.298Z"
+    }
+  ],
+  "createdAt": "2026-12-15T20:24:47.786Z",
+  "result": {
+    "homepageUrl": "https://www.criswellchevrolet.com/",
+    "inventoryCandidates": [
+      "https://www.criswellchevrolet.com/searchnew.aspx",
+      "https://www.criswellchevrolet.com/searchnew.aspx?Year=2027,2026&Make=Chevrolet&ModelAndTrim=Silverado%201500!Equinox:LT!Trax:LT,2RS!Silverado%202500%20HD:LT,High%20Country!Silverado%203500%20HD:LT,High%20Country!Traverse!Tahoe!Suburban",
+      "https://www.criswellchevrolet.com/searchnew.aspx?Year=2026&Make=CHEVROLET&Model=SILVERADO%201500",
+      "https://www.criswellchevrolet.com/searchnew.aspx?Year=2027&Make=CHEVROLET&Model=EQUINOX&Trim=LT",
+      "https://www.criswellchevrolet.com/searchnew.aspx?ModelAndTrim=Silverado%202500%20HD:LT,High%20Country!Silverado%203500%20HD:LT,LT%20DRW,High%20Country&Displacement=6.6%20L%20Duramax%20Turbo-Diesel%20V8%20engine"
+    ],
+    "finalHomepageUrl": "https://www.criswellchevrolet.com/",
+    "dealerName": "Criswell Chevrolet of Gaithersburg",
+    "dealerZip": "20878",
+    "inventoryUrl": "https://www.criswellchevrolet.com/searchnew.aspx",
+    "vehicle": {
+      "title": "Learn About This 2026 Cypress Gray Chevrolet LT Trax For Sale In Metro D.C., VIN = KL77LHEP1TC224548",
+      "url": "https://www.criswellchevrolet.com/new-Gaithersburg-2026-Chevrolet-Trax-LT-KL77LHEP1TC224548",
+      "vin": "KL77LHEP1TC224548",
+      "stockNumber": "261827",
+      "price": "$25,590",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.criswellchevrolet.com/new-Gaithersburg-2026-Chevrolet-Trax-LT-KL77LHEP1TC224548",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"Confirm Availability\" with fields: firstName, lastName, email, phone, comments (score 115)",
+      "formLocation": "modal dialog on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "*First Name:",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "*Last Name:",
+          "value": "Lead"
+        },
+        {
+          "role": "email",
+          "name": "*Email:",
+          "value": "test@gmail.com"
+        },
+        {
+          "role": "phone",
+          "name": "*Phone:",
+          "value": "847-654-3210"
+        },
+        {
+          "role": "comments",
+          "name": "Comments:",
+          "value": "Hello, I am interested in this vehicle. Please confirm availability. (Automated test inquiry)"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://www.criswellchevrolet.com/api/lead/save/d236a35d-7556-4fa4-a664-1670164b1b51",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "submissionState": "CONFIRMED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": true,
+      "message": "An Experienced Internet Manager Will Contact You Shortly",
+      "evidence": [
+        {
+          "kind": "FORM_REPLACED",
+          "detail": "The inquiry form was hidden or replaced after submit",
+          "strong": false
+        },
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://www.criswellchevrolet.com/api/lead/save/d236a35d-7556-4fa4-a664-1670164b1b51 -> HTTP 200",
+          "strong": false
+        },
+        {
+          "kind": "CONFIRMATION_TEXT",
+          "detail": "Thank You!",
+          "strong": true
+        },
+        {
+          "kind": "CONFIRMATION_TEXT",
+          "detail": "An Experienced Internet Manager Will Contact You Shortly",
+          "strong": true
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/8a88538d-f970-420f-aacf-20bc3d514ea6/01-homepage.png",
+      "takenAt": "2026-12-15T20:24:56.919Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/8a88538d-f970-420f-aacf-20bc3d514ea6/02-inventory.png",
+      "takenAt": "2026-12-15T20:25:08.130Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/8a88538d-f970-420f-aacf-20bc3d514ea6/03-vehicle-details.png",
+      "takenAt": "2026-12-15T20:25:17.680Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/8a88538d-f970-420f-aacf-20bc3d514ea6/04-form-filled.png",
+      "takenAt": "2026-12-15T20:25:29.374Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/8a88538d-f970-420f-aacf-20bc3d514ea6/05-after-submit.png",
+      "takenAt": "2026-12-15T20:25:32.297Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T20:24:47.868Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.criswellchevrolet.com/"
+    },
+    {
+      "at": "2026-12-15T20:24:57.543Z",
+      "level": "info",
+      "message": "Dealer: Criswell Chevrolet of Gaithersburg, ZIP: 20878"
+    },
+    {
+      "at": "2026-12-15T20:24:57.543Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T20:24:57.578Z",
+      "level": "info",
+      "message": "Found 229 links on homepage"
+    },
+    {
+      "at": "2026-12-15T20:24:57.591Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.criswellchevrolet.com/searchnew.aspx (185), https://www.criswellchevrolet.com/searchnew.aspx?Year=2027,2026&Make=Chevrolet&ModelAndTrim=Silverado%201500!Equinox:LT!Trax:LT,2RS!Silverado%202500%20HD:LT,High%20Country!Silverado%203500%20HD:LT,High%20Country!Traverse!Tahoe!Suburban (75), https://www.criswellchevrolet.com/searchnew.aspx?Year=2026&Make=CHEVROLET&Model=SILVERADO%201500 (75), https://www.criswellchevrolet.com/searchnew.aspx?Year=2027&Make=CHEVROLET&Model=EQUINOX&Trim=LT (75), https://www.criswellchevrolet.com/searchnew.aspx?ModelAndTrim=Silverado%202500%20HD:LT,High%20Country!Silverado%203500%20HD:LT,LT%20DRW,High%20Country&Displacement=6.6%20L%20Duramax%20Turbo-Diesel%20V8%20engine (75)"
+    },
+    {
+      "at": "2026-12-15T20:24:57.591Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.criswellchevrolet.com/searchnew.aspx (link, score 185)"
+    },
+    {
+      "at": "2026-12-15T20:25:07.889Z",
+      "level": "info",
+      "message": "Inventory page https://www.criswellchevrolet.com/searchnew.aspx lists 9 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T20:25:08.130Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 9 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T20:25:08.130Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2026 Chevrolet Trax LT"
+    },
+    {
+      "at": "2026-12-15T20:25:08.130Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.criswellchevrolet.com/new-Gaithersburg-2026-Chevrolet-Trax-LT-KL77LHEP1TC224548"
+    },
+    {
+      "at": "2026-12-15T20:25:17.680Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T20:25:27.231Z",
+      "level": "info",
+      "message": "Found 2 inquiry button(s): \"Confirm Availability\", \"Lock In Your Criswell EPrice\""
+    },
+    {
+      "at": "2026-12-15T20:25:27.243Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"Confirm Availability\""
+    },
+    {
+      "at": "2026-12-15T20:25:28.437Z",
+      "level": "info",
+      "message": "Inquiry form: \"Confirm Availability\" with fields: firstName, lastName, email, phone, comments (score 115) (modal dialog on page)"
+    },
+    {
+      "at": "2026-12-15T20:25:28.437Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T20:25:29.078Z",
+      "level": "info",
+      "message": "Filled 5 field(s)"
+    },
+    {
+      "at": "2026-12-15T20:25:29.374Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T20:25:29.379Z",
+      "level": "info",
+      "message": "Submit button: \"Submit\""
+    },
+    {
+      "at": "2026-12-15T20:25:31.997Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T20:25:32.297Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation - Confirmed: An Experienced Internet Manager Will Contact You Shortly"
+    },
+    {
+      "at": "2026-12-15T20:25:32.338Z",
+      "level": "info",
+      "message": "Finished with status COMPLETED / outcome SUCCESS in 44.5s"
+    }
+  ],
+  "startedAt": "2026-12-15T20:24:47.787Z",
+  "outcome": "SUCCESS",
+  "finishedAt": "2026-12-15T20:25:32.338Z",
+  "durationMs": 44547
+}
