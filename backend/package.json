@@ -1,0 +1,31 @@
+{
+  "name": "dealership-lead-automation-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express + Playwright backend that tests dealership inquiry forms",
+  "type": "module",
+  "main": "dist/server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "cli": "tsx --env-file-if-exists=.env src/cli.ts",
+    "postinstall": "playwright install chromium || echo 'Playwright browser install skipped'"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "playwright": "1.66.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.2",
+    "vitest": "^5.1.2"
+  }
+}
