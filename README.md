@@ -17,6 +17,12 @@ Nothing is hardcoded per dealership: no homepage, inventory, vehicle URLs or for
 - **Result:** 5 of 11 dealerships confirmed in round 2 (7 of 21 across both rounds). See [Websites tested live](#websites-tested-live).
 - **Live test results:** see [Websites tested live](#websites-tested-live)
 
+## Screenshots
+
+| Start screen | Result: confirmed inquiry (criswellchevrolet.com) |
+| --- | --- |
+| ![Dashboard start screen](docs/screenshots/dashboard-start.png) | ![Dashboard result screen](docs/screenshots/dashboard-result.png) |
+
 ## Architecture
 
 ```
