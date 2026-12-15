@@ -79,7 +79,7 @@ A 2xx response alone, a hidden form alone, or a click alone is only supporting e
 - One submit click per job; never retried after a click.
 - A domain that received a real test inquiry is refused for 30 days (`RESUBMIT_COOLDOWN_HOURS`). The record is written *before* the click.
 - Jobs interrupted by a server restart are marked FAILED, never resumed.
-- Dry-run mode fills the form but never submits (`dryRun: true`, or `FORCE_DRY_RUN=true` server-wide).
+- Dry-run mode (API and CLI only, for development) fills the form but never submits: `"dryRun": true` in the start request, `npm run cli -- <url> --dry-run`, or `FORCE_DRY_RUN=true` server-wide. The dashboard always runs real tests.
 - CAPTCHA and bot protection are reported as BLOCKED, never bypassed.
 - Honeypot (off-screen/hidden) fields and forms asking for sensitive data (SSN, DOB, income) are never filled.
 - Private/loopback targets are rejected by the API.

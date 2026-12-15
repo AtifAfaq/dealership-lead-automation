@@ -52,11 +52,11 @@ export class AutomationStore {
     if (saved) this.poll(saved);
   }
 
-  start(url: string, dryRun: boolean): void {
+  start(url: string): void {
     this.reset();
     this.starting.set(true);
     this.submittedUrl.set(url);
-    this.api.start(url, dryRun).subscribe({
+    this.api.start(url).subscribe({
       next: ({ jobId }) => {
         sessionStorage.setItem(JOB_KEY, jobId);
         this.poll(jobId, true);

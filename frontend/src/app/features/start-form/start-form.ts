@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, input, output, signal } f
 
 export interface StartRequest {
   url: string;
-  dryRun: boolean;
 }
 
 /** Validates a homepage URL the same way the backend does (public http/https host). */
@@ -33,7 +32,6 @@ export class StartForm {
   readonly start = output<StartRequest>();
 
   readonly url = signal('');
-  readonly dryRun = signal(false);
   readonly touched = signal(false);
   readonly validation = computed(() => validateDealerUrl(this.url()));
   readonly showError = computed(() => this.touched() && !!this.validation().error);
@@ -42,15 +40,11 @@ export class StartForm {
     this.url.set((event.target as HTMLInputElement).value);
   }
 
-  onDryRun(event: Event): void {
-    this.dryRun.set((event.target as HTMLInputElement).checked);
-  }
-
   submit(event: Event): void {
     event.preventDefault();
     this.touched.set(true);
     const { url } = this.validation();
     if (!url || this.busy()) return;
-    this.start.emit({ url, dryRun: this.dryRun() });
+    this.start.emit({ url });
   }
 }

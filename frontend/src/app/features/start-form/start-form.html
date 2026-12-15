@@ -30,11 +30,7 @@
   @if (serverError()) {
     <p class="error-text" role="alert">{{ serverError() }}</p>
   }
-  <label class="toggle">
-    <input type="checkbox" [checked]="dryRun()" (change)="onDryRun($event)" [disabled]="busy()" />
-    <span>Dry run: find and fill the form, but don't submit it</span>
-  </label>
   <p class="hint subtle">
-    A real run sends one test inquiry (Test Lead, test&#64;gmail.com) to the dealership. Each dealership is only submitted once.
+    A real run sends one test inquiry (Test Lead, test&#64;gmail.com) to the dealership. To avoid duplicate leads, each dealership can only be submitted once.
   </p>
 </form>

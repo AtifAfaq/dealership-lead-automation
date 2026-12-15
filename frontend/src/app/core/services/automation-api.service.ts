@@ -10,8 +10,8 @@ export class AutomationApiService {
   private readonly http = inject(HttpClient);
   private readonly config = inject(APP_CONFIG);
 
-  start(url: string, dryRun: boolean): Observable<StartResponse> {
-    return this.http.post<StartResponse>(`${this.config.apiBaseUrl}/api/automation/start`, { url, dryRun });
+  start(url: string): Observable<StartResponse> {
+    return this.http.post<StartResponse>(`${this.config.apiBaseUrl}/api/automation/start`, { url });
   }
 
   status(jobId: string): Observable<Job> {

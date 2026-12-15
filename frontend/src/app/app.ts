@@ -36,6 +36,6 @@ export class App {
   protected readonly store = inject(AutomationStore);
 
   onStart(request: StartRequest): void {
-    this.store.start(request.url, request.dryRun);
+    this.store.start(request.url);
   }
 }
