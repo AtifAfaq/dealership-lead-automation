@@ -13,7 +13,7 @@ Possible results:
 
 Nothing is hardcoded per dealership: no homepage, inventory, vehicle URLs or form selectors. There are no LLM calls at runtime; everything is deterministic DOM inspection.
 
-- **Public application:** _see [Deployment](#deployment) (URL added once deployed)_
+- **Public application:** not deployed yet. The app runs locally (see [Local installation](#local-installation)). The [Deployment](#deployment) section has ready-to-use Netlify and Render configs.
 - **Result:** 5 of 11 dealerships confirmed in round 2 (7 of 21 across both rounds). See [Websites tested live](#websites-tested-live).
 - **Live test results:** see [Websites tested live](#websites-tested-live)
 
