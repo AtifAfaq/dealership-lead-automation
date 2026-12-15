@@ -100,9 +100,20 @@ export async function scanFormsInFrame(frame: Frame, frameIndex: number): Promis
             const text = textOf(b) || (b as HTMLInputElement).value || b.getAttribute('aria-label') || '';
             return { uid: id, text: text.slice(0, 60), type: (b.getAttribute('type') || '').toLowerCase() };
           });
+        const firstText = (scope: Element | null | undefined, selectors: string[]): string => {
+          for (const sel of selectors) {
+            for (const el of Array.from(scope?.querySelectorAll(sel) ?? [])) {
+              if (el.closest('button, [role="button"]')) continue;
+              const t = textOf(el).replace(/\b(close|×|✕)\s*$/i, '').trim();
+              if (t && t.length <= 80) return t;
+            }
+          }
+          return '';
+        };
+        const dialog = root.closest('[role="dialog"], [aria-modal="true"], .modal, [class*="modal" i]');
         const heading =
-          textOf(root.querySelector('h1, h2, h3, h4, legend, [class*="title" i], [class*="heading" i]')) ||
-          textOf(root.closest('[role="dialog"], .modal, [class*="modal" i]')?.querySelector('h1, h2, h3, h4, [class*="title" i]'));
+          firstText(root, ['legend', 'h1, h2, h3, h4', '[class*="form-title" i], [class*="heading" i]']) ||
+          firstText(dialog, ['[class*="modal-title" i], [class*="dialog-title" i]', 'h1, h2, h3, h4', '[class*="title" i]']);
         result.push({
           uid: formUid,
           frameIndex: fi,

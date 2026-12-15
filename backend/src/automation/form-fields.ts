@@ -14,6 +14,7 @@ export type FieldRole =
   | 'comments'
   | 'consent'
   | 'contactPreference'
+  | 'consentChoice'
   | 'sensitive'
   | 'unknown';
 
@@ -52,6 +53,9 @@ export function fieldText(f: FieldDescriptor): string {
     .toLowerCase();
 }
 
+/** Optional marketing opt-ins and explicit "no" choices. */
+export const MARKETING_OR_DECLINE = /(marketing|promotion|promotional|newsletter|special offers|sms|text messag|texts\b|autodial|^\s*no\b|\bno,|do not|don'?t|opt.?out|decline)/;
+
 const SENSITIVE = /\b(ssn|social security|date of birth|birth ?date|dob|income|salary|employer|password|card number|cvv|routing|account number|driver'?s? license|monthly (rent|payment))\b/;
 
 export function classifyField(f: FieldDescriptor): FieldRole {
@@ -60,9 +64,14 @@ export function classifyField(f: FieldDescriptor): FieldRole {
   if (SENSITIVE.test(t)) return 'sensitive';
   if (/(honeypot|hp_|leave (this )?(field )?(blank|empty)|^\s*(website|url|fax)\b)/.test(t)) return 'unknown';
   if (type === 'checkbox') {
+    // Marketing/SMS opt-ins and "No, I do not want..." options are never ticked unless required.
+    if (MARKETING_OR_DECLINE.test(t)) return 'unknown';
     return /(agree|consent|terms|privacy|authori[sz]e|acknowledge|accept|permission|opt.?in to (be )?contact)/.test(t) ? 'consent' : 'unknown';
   }
-  if (type === 'radio') return /(prefer|contact (method|me by|by)|best way)/.test(t) ? 'contactPreference' : 'unknown';
+  if (type === 'radio') {
+    if (/(agree|consent|sms|text messag|marketing|promot)/.test(t)) return 'consentChoice';
+    return /(prefer|contact (method|me by|by)|best way)/.test(t) ? 'contactPreference' : 'unknown';
+  }
   if (f.tag === 'select' && /(prefer|contact (method|me by|by)|best way)/.test(t)) return 'contactPreference';
   if (type === 'email' || /e ?mail/.test(t)) {
     return /(confirm|verify|re ?enter|repeat|again)/.test(t) ? 'emailConfirm' : 'email';
@@ -71,6 +80,7 @@ export function classifyField(f: FieldDescriptor): FieldRole {
   if (/\b(zip|postal|post code|zipcode)\b/.test(t) || /zip/.test(t)) return 'zip';
   if (/\b(first ?name|fname|given ?name|first)\b/.test(t) || f.autocomplete === 'given-name') return 'firstName';
   if (/\b(last ?name|lname|surname|family ?name|last)\b/.test(t) || f.autocomplete === 'family-name') return 'lastName';
+  if (/\b(middle|initial|suffix|prefix|title|salutation)\b/.test(t)) return 'unknown';
   if (/\b(full ?name|your name|contact name|^name|name)\b/.test(t) && !/(company|business|user|dealer|vehicle|model|trade)/.test(t)) return 'fullName';
   if (f.tag === 'textarea' || /\b(comment|message|question|notes?|inquiry|enquiry|additional|details|tell us)\b/.test(t)) return 'comments';
   return 'unknown';
@@ -91,6 +101,7 @@ const WRONG_PURPOSE: Array<[RegExp, number, string]> = [
   [/(value your trade|trade.?in value|sell (us )?your (car|vehicle))/i, -50, 'trade-in form'],
   [/(newsletter|subscribe|sign up for)/i, -30, 'newsletter'],
   [/\bsearch\b/i, -10, 'search'],
+  [/test drive/i, -10, 'test drive form'],
 ];
 
 /** Scores a form as a vehicle inquiry/contact form. Higher is better; below 60 is rejected. */

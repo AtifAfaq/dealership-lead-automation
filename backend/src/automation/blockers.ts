@@ -39,6 +39,23 @@ export async function detectPageBlocker(page: Page, response?: Response | null):
   return null;
 }
 
+/**
+ * Some protection pages ("Just a moment...") are automatic browser checks that
+ * a normal browser passes by itself after a few seconds. Waiting for them is
+ * not a bypass: nothing is solved or spoofed. If the page is still a challenge
+ * after the wait, it is reported as a blocker.
+ */
+export async function detectBlockerAfterWait(page: Page, response?: Response | null, waitMs = 15_000): Promise<Blocker | null> {
+  let blocker = await detectPageBlocker(page, response);
+  const deadline = Date.now() + waitMs;
+  while (blocker?.kind === 'BOT_PROTECTION' && Date.now() < deadline) {
+    await page.waitForTimeout(1500).catch(() => undefined);
+    await page.waitForLoadState('domcontentloaded', { timeout: 3000 }).catch(() => undefined);
+    blocker = await detectPageBlocker(page, null);
+  }
+  return blocker;
+}
+
 /** Returns a description of a visible interactive CAPTCHA challenge frame, if any. */
 export async function findVisibleChallengeFrame(page: Page): Promise<string | null> {
   for (const frame of page.frames()) {

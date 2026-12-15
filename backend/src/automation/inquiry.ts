@@ -37,6 +37,8 @@ export interface InquiryOutcome {
 interface LocatedForm {
   frame: Frame;
   evaluation: FormEvaluation;
+  /** Text of the button that opened the form, if one was clicked. */
+  openedBy?: string;
 }
 
 /** Scans every frame for forms and returns the best inquiry form, if any. */
@@ -118,11 +120,13 @@ export async function detectInquiryForm(ctx: AutomationContext): Promise<Located
       }
       ctx.log(`Clicking inquiry button "${cta.text}"`);
       await cta.locator.scrollIntoViewIfNeeded().catch(() => undefined);
-      await cta.locator.click({ timeout: 5000 });
-      await sleep(2000);
-      await settle(page, 4000);
-      located = await findBestForm(page);
-      if (located?.evaluation.form.visible) return located;
+      await cta.locator.click({ timeout: 4000 });
+      // Modal forms and lead iframes can take several seconds to render.
+      for (let wait = 0; wait < 8; wait++) {
+        await sleep(1000);
+        located = await findBestForm(page);
+        if (located?.evaluation.form.visible) return { ...located, openedBy: cta.text };
+      }
       if (page.url() !== vdpUrl) {
         await page.goBack({ waitUntil: 'domcontentloaded' }).catch(() => undefined);
         await settle(page, 3000);
@@ -210,8 +214,19 @@ export async function fillInquiryForm(
         const group = field.name || field.uid;
         if (radioGroupsDone.has(group)) continue;
         const groupFields = evaluation.form.fields.filter((f) => f.type === 'radio' && (f.name || f.uid) === group);
+        const groupRequired = groupFields.some((f) => f.required);
+        if (role === 'consentChoice' || groupFields.some((f) => evaluation.roles.get(f.uid) === 'consentChoice')) {
+          // SMS/marketing consent radios: leave optional ones alone; for required ones pick the decline option.
+          radioGroupsDone.add(group);
+          if (!groupRequired) continue;
+          const decline = groupFields.find((f) => /(^\s*no\b|\bno,|do not|don'?t|decline|opt.?out)/i.test(f.label));
+          const pick = decline ?? groupFields[0]!;
+          await frame.locator(`[data-dla-field="${pick.uid}"]`).check({ timeout: 3000 }).catch(() => undefined);
+          filled.push({ role: 'consentChoice', name: group, value: clean(pick.label) || 'selected' });
+          continue;
+        }
         const preferEmail = groupFields.find((f) => /e-?mail/i.test(`${f.label} ${f.idAttr}`));
-        if (role === 'contactPreference' || field.required || preferEmail) {
+        if (role === 'contactPreference' || groupRequired || preferEmail) {
           const pick = preferEmail ?? field;
           await frame.locator(`[data-dla-field="${pick.uid}"]`).check({ timeout: 3000 }).catch(() => undefined);
           filled.push({ role: 'contactPreference', name: group, value: clean(pick.label) || 'selected' });
@@ -357,7 +372,7 @@ export async function submitInquiry(
 export function describeForm(located: LocatedForm): string {
   const f = located.evaluation.form;
   const roles = [...new Set(located.evaluation.roles.values())].filter((r) => r !== 'unknown').join(', ');
-  const title = f.heading || truncate(f.text, 60) || 'untitled form';
+  const title = f.heading || located.openedBy || 'untitled form';
   return `"${truncate(title, 80)}" with fields: ${roles} (score ${located.evaluation.score})`;
 }
 

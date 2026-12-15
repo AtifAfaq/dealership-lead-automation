@@ -38,7 +38,6 @@ class BrowserManager {
           '--disable-dev-shm-usage',
           '--no-sandbox',
           '--disable-gpu',
-          '--disable-blink-features=AutomationControlled',
         ],
       })
       .then((browser) => {

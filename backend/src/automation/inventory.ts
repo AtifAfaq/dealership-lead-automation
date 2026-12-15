@@ -2,7 +2,7 @@ import type { Page } from 'playwright';
 import type { VehicleSummary } from '../types/index.js';
 import type { AutomationContext } from './context.js';
 import { absoluteUrl, sameSite } from '../utils/url.js';
-import { clean, extractVin, sleep } from '../utils/text.js';
+import { clean, extractVin, pickPrice, sleep } from '../utils/text.js';
 
 export interface RawListingLink {
   href: string;
@@ -112,7 +112,7 @@ export function rankCandidates(raw: RawListingLink[], pageUrl: string): VehicleC
       url,
       title: titleFromCard({ ...link, href: url }),
       vin: extractVin(url) ?? extractVin(link.cardText),
-      price: link.cardText.match(/\$\s?\d{1,3}(,\d{3})+/)?.[0],
+      price: pickPrice(link.cardText),
       condition: 'New',
       score,
     };

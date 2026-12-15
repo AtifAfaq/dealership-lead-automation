@@ -1,12 +1,12 @@
 import path from 'node:path';
 import type { BrowserContext, Page } from 'playwright';
 import { config } from '../config/index.js';
-import type { InquiryReport, Job, StageKey } from '../types/index.js';
+import type { Blocker, InquiryReport, Job, StageKey } from '../types/index.js';
 import type { AutomationContext } from '../automation/context.js';
 import { browserManager, dismissOverlays, gotoWithRetry } from '../automation/browser.js';
-import { detectPageBlocker } from '../automation/blockers.js';
+import { detectBlockerAfterWait } from '../automation/blockers.js';
 import { extractDealerInfo } from '../automation/dealer-info.js';
-import { discoverInventoryCandidates } from '../automation/discovery.js';
+import { discoverInventoryCandidates, findGroupLocationLink } from '../automation/discovery.js';
 import { findVehicleCandidates, type VehicleCandidate } from '../automation/inventory.js';
 import { openVehicleDetails } from '../automation/vehicle.js';
 import { describeForm, detectInquiryForm, fillInquiryForm, formLocation, submitInquiry } from '../automation/inquiry.js';
@@ -111,21 +111,33 @@ export class AutomationRunner {
     const homeResponse = await gotoWithRetry(page, job.url);
     result.finalHomepageUrl = page.url();
     await ctx.screenshot('homepage');
-    const homeBlocker = await detectPageBlocker(page, homeResponse);
+    const homeBlocker = await detectBlockerAfterWait(page, homeResponse);
     if (homeBlocker) throw new BlockedError(homeBlocker.kind, homeBlocker.detail, homeBlocker.url);
     await dismissOverlays(page);
-    ctx.dealer = await extractDealerInfo(page);
-    result.dealerName = ctx.dealer.name;
-    result.dealerZip = ctx.dealer.zip;
-    ctx.log(`Dealer: ${ctx.dealer.name ?? 'unknown'}, ZIP: ${ctx.dealer.zip ?? 'not found'}`);
+    await this.readDealerInfo(ctx);
 
     // 2. Inventory discovery
     ctx.stage('DISCOVER_INVENTORY');
-    const candidates = await discoverInventoryCandidates(ctx);
+    let candidates = await discoverInventoryCandidates(ctx);
+    if (candidates.every((c) => c.source === 'common-path')) {
+      // A dealer-group landing page links to its locations instead of listing inventory.
+      const location = await findGroupLocationLink(page);
+      if (location) {
+        ctx.log(`Homepage looks like a dealer-group landing page; following location link ${location}`);
+        const locResponse = await gotoWithRetry(page, location);
+        const locBlocker = await detectBlockerAfterWait(page, locResponse);
+        if (locBlocker) throw new BlockedError(locBlocker.kind, locBlocker.detail, locBlocker.url);
+        result.finalHomepageUrl = page.url();
+        await dismissOverlays(page);
+        await this.readDealerInfo(ctx);
+        candidates = await discoverInventoryCandidates(ctx);
+      }
+    }
     result.inventoryCandidates = candidates.filter((c) => c.source !== 'common-path').slice(0, 5).map((c) => c.url);
     ctx.log(`Inventory candidates: ${candidates.slice(0, 5).map((c) => `${c.url} (${c.score})`).join(', ')}`);
     let vehicles: VehicleCandidate[] = [];
     let visitedInventory = false;
+    let lastBlocker: Blocker | null = null;
     for (const candidate of candidates.slice(0, MAX_INVENTORY_ATTEMPTS)) {
       ctx.checkpoint();
       ctx.log(`Trying inventory page ${candidate.url} (${candidate.source}, score ${candidate.score})`);
@@ -137,8 +149,13 @@ export class AutomationRunner {
         ctx.log(`Could not open ${candidate.url}: ${errorMessage(error)}`, 'warn');
         continue;
       }
-      const blocker = await detectPageBlocker(page, response);
-      if (blocker) throw new BlockedError(blocker.kind, blocker.detail, blocker.url);
+      const blocker = await detectBlockerAfterWait(page, response);
+      if (blocker) {
+        // Another inventory candidate may not be protected: keep trying before reporting the blocker.
+        ctx.log(`Blocked on ${candidate.url}: ${blocker.detail}`, 'warn');
+        lastBlocker = blocker;
+        continue;
+      }
       if (response && response.status() >= 400) {
         ctx.log(`${candidate.url} returned HTTP ${response.status()}`, 'warn');
         continue;
@@ -152,6 +169,9 @@ export class AutomationRunner {
         break;
       }
       ctx.log(`No vehicle listings recognized on ${page.url()}`, 'warn');
+    }
+    if (!result.inventoryUrl && lastBlocker && !visitedInventory) {
+      throw new BlockedError(lastBlocker.kind, lastBlocker.detail, lastBlocker.url);
     }
     if (!result.inventoryUrl) {
       throw new BlockedError(
@@ -243,6 +263,13 @@ export class AutomationRunner {
     job.outcome = verification.confirmed ? 'SUCCESS' : 'NO_CONFIRMATION';
     this.setStage(job, 'VERIFY_CONFIRMATION', verification.confirmed ? `Confirmed: ${verification.message ?? ''}` : 'No reliable confirmation detected');
     this.completeStage(job, 'VERIFY_CONFIRMATION');
+  }
+
+  private async readDealerInfo(ctx: AutomationContext): Promise<void> {
+    ctx.dealer = await extractDealerInfo(ctx.page);
+    ctx.result.dealerName = ctx.dealer.name;
+    ctx.result.dealerZip = ctx.dealer.zip;
+    ctx.log(`Dealer: ${ctx.dealer.name ?? 'unknown'}, ZIP: ${ctx.dealer.zip ?? 'not found'}`);
   }
 
   private async handleFailure(job: Job, ctx: AutomationContext | null, error: unknown): Promise<void> {

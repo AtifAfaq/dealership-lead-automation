@@ -106,6 +106,28 @@ export const COMMON_NEW_INVENTORY_PATHS = [
   '/inventory?type=new',
 ];
 
+const LOCATION_LINK = /(visit (this|our)? ?(location|website|site|store|dealership)|shop (this|our) (location|store|inventory)|view (location|website|inventory)|go to (site|website))/i;
+
+/**
+ * Dealer-group landing pages have no inventory of their own and link out to
+ * each location's website. Returns the first such location link, if any.
+ */
+export async function findGroupLocationLink(page: Page): Promise<string | null> {
+  const base = page.url();
+  const links = await collectLinks(page);
+  const external = links
+    .map((l) => ({ ...l, url: absoluteUrl(l.href, base) }))
+    .filter((l): l is LinkInfo & { url: string } => !!l.url && !sameSite(l.url, base));
+  const labelled = external.find((l) => LOCATION_LINK.test(`${l.text} ${l.ariaLabel} ${l.title}`));
+  if (labelled) return labelled.url;
+  // A tiny homepage whose only real outbound links are other dealer sites.
+  if (links.length <= 25) {
+    const dealerLike = external.find((l) => /(ford|toyota|honda|chevy|chevrolet|nissan|hyundai|kia|lexus|bmw|mazda|subaru|jeep|dodge|ram|gmc|buick|cadillac|volkswagen|vw|audi|mercedes|acura|infiniti|volvo|motors|auto)/i.test(new URL(l.url).hostname));
+    if (dealerLike) return dealerLike.url;
+  }
+  return null;
+}
+
 /** Ranks inventory candidates from the homepage links, then sitemap entries, then platform conventions. */
 export async function discoverInventoryCandidates(ctx: AutomationContext): Promise<ScoredLink[]> {
   const { page } = ctx;

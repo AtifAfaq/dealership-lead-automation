@@ -5,7 +5,7 @@ import { classifyField, evaluateForm, chooseOption, type FieldDescriptor, type F
 import { isConfirmationText } from '../src/automation/verification.js';
 import { mostCommonZip } from '../src/automation/dealer-info.js';
 import { normalizeHomepageUrl, siteKey } from '../src/utils/url.js';
-import { extractVin } from '../src/utils/text.js';
+import { extractVin, pickPrice } from '../src/utils/text.js';
 
 const link = (href: string, text: string) => ({ href, text, ariaLabel: '', title: '', inNav: true });
 
@@ -78,6 +78,10 @@ describe('form field classification', () => {
     [{ label: 'Social Security Number' }, 'sensitive'],
     [{ name: 'website' }, 'unknown'],
     [{ type: 'checkbox', label: 'I agree to the privacy policy' }, 'consent'],
+    [{ label: 'Middle Name' }, 'unknown'],
+    [{ type: 'checkbox', label: 'Yes, send me marketing/promotional SMS' }, 'unknown'],
+    [{ type: 'checkbox', label: 'No, I do not want SMS' }, 'unknown'],
+    [{ type: 'radio', label: 'Yes, I consent to receive text messages' }, 'consentChoice'],
   ])('%o -> %s', (overrides, role) => {
     expect(classifyField(field(overrides))).toBe(role);
   });
@@ -124,6 +128,8 @@ describe('utilities', () => {
   it('extracts VINs and ZIPs', () => {
     expect(extractVin('/new/2025-Toyota-Camry-4T1C11AK5RU123456.htm')).toBe('4T1C11AK5RU123456');
     expect(extractVin('/inventory/aaaaaaaaaaaaaaaaa')).toBeUndefined();
+    expect(pickPrice('Save $2,275 today! MSRP $34,120 Sale Price $31,845')).toBe('$34,120');
+    expect(pickPrice('Discount $2,275 Total $31,845')).toBe('$31,845');
     expect(mostCommonZip('Visit us at 100 Main St, Houston, TX 77074. Houston, TX 77074')).toBe('77074');
   });
 });
