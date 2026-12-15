@@ -195,15 +195,15 @@ All results below were actually observed. They were run with the backend CLI (`n
 
 A dry run executes every stage up to and including filling the form, then stops. A completed dry run therefore ends as `NO_CONFIRMATION` by design.
 
-| # | Dealership homepage | Platform | Inventory URL found | Vehicle selected | Inquiry form | Dry-run result |
+| # | Dealership homepage | Platform (where identified) | Inventory URL found | Vehicle selected | Inquiry form | Dry-run result |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | donmcgilltoyota.com | DealerInspire | `/new-vehicles/` | New 2026 Toyota bZ XLE | "Schedule Test Drive", on page | Form filled |
-| 2 | pattypeckhonda.com | DealerInspire | `/new-vehicles/` | New 2027 Honda Civic Sedan LX | "Get Today's Price", modal | Form filled |
+| 1 | donmcgilltoyota.com | not identified | `/new-vehicles/` | New 2026 Toyota bZ XLE | "Schedule Test Drive", on page | Form filled |
+| 2 | pattypeckhonda.com | not identified | `/new-vehicles/` | New 2027 Honda Civic Sedan LX | "Get Today's Price", modal | Form filled |
 | 3 | bobjohnsonchevy.com → rjchevrolet.com | DealerOn | `/searchnew.aspx` | 2026 Chevrolet Equinox LT | "Confirm Availability", modal | Form filled |
-| 4 | toyotaofclermont.com | DealerInspire | `/new-vehicles/` | New 2026 Toyota Tacoma SR5 | "Ask a Question", on page | Form filled |
+| 4 | toyotaofclermont.com | not identified | `/new-vehicles/` | New 2026 Toyota Tacoma SR5 | "Ask a Question", on page | Form filled |
 | 5 | lindsaychevrolet.com | DealerOn | landing page with new listings | 2026 Chevrolet Colorado LT | "Confirm Availability", modal | Form filled |
-| 6 | hondaofthedesert.com | DealerInspire | `/new-vehicles/` | New 2026 Honda Civic Hatchback Sport | "Schedule Test Drive", modal | Form filled |
-| 7 | kendallford.com | DealerInspire | `/new-vehicles/` | New 2026 Ford Bronco Sport Big Bend | opened by "Check Availability", modal | Form filled |
+| 6 | hondaofthedesert.com | not identified | `/new-vehicles/` | New 2026 Honda Civic Hatchback Sport | "Schedule Test Drive", modal | Form filled |
+| 7 | kendallford.com | not identified | `/new-vehicles/` | New 2026 Ford Bronco Sport Big Bend | opened by "Check Availability", modal | Form filled |
 | 8 | toyotaofcoolsprings.com | Dealer eProcess | none (all 6 candidates challenged) | none | none | **BLOCKED** (Cloudflare) |
 | 9 | rickcasehonda.com | Dealer.com | none | none | none | **BLOCKED** (Akamai "Access Denied") |
 | 10 | lexusofmanhattan.com | Dealer.com | none | none | none | **BLOCKED** (Akamai) |
