@@ -76,8 +76,9 @@ export function classifyField(f: FieldDescriptor): FieldRole {
   if (type === 'email' || /e ?mail/.test(t)) {
     return /(confirm|verify|re ?enter|repeat|again)/.test(t) ? 'emailConfirm' : 'email';
   }
-  if (type === 'tel' || /\b(phone|mobile|cell|telephone|tel)\b/.test(t)) return 'phone';
+  // ZIP inputs often use type="tel" for a numeric keypad, so check ZIP wording before phone.
   if (/\b(zip|postal|post code|zipcode)\b/.test(t) || /zip/.test(t)) return 'zip';
+  if (type === 'tel' || /\b(phone|mobile|cell|telephone|tel)\b/.test(t)) return 'phone';
   if (/\b(first ?name|fname|given ?name|first)\b/.test(t) || f.autocomplete === 'given-name') return 'firstName';
   if (/\b(last ?name|lname|surname|family ?name|last)\b/.test(t) || f.autocomplete === 'family-name') return 'lastName';
   if (/\b(middle|initial|suffix|prefix|title|salutation)\b/.test(t)) return 'unknown';

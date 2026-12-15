@@ -73,6 +73,7 @@ describe('form field classification', () => {
     [{ placeholder: 'Confirm Email' }, 'emailConfirm'],
     [{ name: 'phone_number', type: 'tel' }, 'phone'],
     [{ placeholder: 'Zip Code' }, 'zip'],
+    [{ label: 'Zip Code', type: 'tel', name: 'zip' }, 'zip'],
     [{ tag: 'textarea' as const, name: 'msg' }, 'comments'],
     [{ label: 'Your Name' }, 'fullName'],
     [{ label: 'Social Security Number' }, 'sensitive'],
