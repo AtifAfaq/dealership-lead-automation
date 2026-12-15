@@ -1,0 +1,185 @@
+{
+  "id": "1de39e71-22c2-4cb0-81f0-1e8802d2982b",
+  "url": "https://www.toyotaofcoolsprings.com/",
+  "dryRun": false,
+  "status": "BLOCKED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:19:31.019Z",
+      "detail": "https://www.toyotaofcoolsprings.com/",
+      "finishedAt": "2026-12-15T19:19:34.596Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "FAILED",
+      "startedAt": "2026-12-15T19:19:34.596Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "SKIPPED"
+    }
+  ],
+  "createdAt": "2026-12-15T19:19:30.853Z",
+  "result": {
+    "homepageUrl": "https://www.toyotaofcoolsprings.com/",
+    "inventoryCandidates": [
+      "https://www.toyotaofcoolsprings.com/search/new-toyota/?tp=new",
+      "https://www.toyotaofcoolsprings.com/new-toyota-specials-franklin-tn/",
+      "https://www.toyotaofcoolsprings.com/search/new-toyota-franklin-tn/?cy=37067&tp=new"
+    ],
+    "finalHomepageUrl": "https://www.toyotaofcoolsprings.com/",
+    "dealerName": "Toyota of Cool Springs",
+    "dealerZip": "37067",
+    "blocker": {
+      "kind": "ACCESS_DENIED",
+      "detail": "Site blocked this browser: \"Attention Required! | Cloudflare\"",
+      "url": "https://www.toyotaofcoolsprings.com/searchnew.aspx"
+    },
+    "error": "Site blocked this browser: \"Attention Required! | Cloudflare\""
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/1de39e71-22c2-4cb0-81f0-1e8802d2982b/01-homepage.png",
+      "takenAt": "2026-12-15T19:19:34.549Z"
+    },
+    {
+      "stage": "failure",
+      "file": "02-failure.png",
+      "url": "/artifacts/1de39e71-22c2-4cb0-81f0-1e8802d2982b/02-failure.png",
+      "takenAt": "2026-12-15T19:21:02.602Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T19:19:31.019Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.toyotaofcoolsprings.com/"
+    },
+    {
+      "at": "2026-12-15T19:19:34.596Z",
+      "level": "info",
+      "message": "Dealer: Toyota of Cool Springs, ZIP: 37067"
+    },
+    {
+      "at": "2026-12-15T19:19:34.596Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T19:19:34.609Z",
+      "level": "info",
+      "message": "Found 321 links on homepage"
+    },
+    {
+      "at": "2026-12-15T19:19:34.615Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.toyotaofcoolsprings.com/search/new-toyota/?tp=new (105), https://www.toyotaofcoolsprings.com/new-toyota-specials-franklin-tn/ (50), https://www.toyotaofcoolsprings.com/search/new-toyota-franklin-tn/?cy=37067&tp=new (45), https://www.toyotaofcoolsprings.com/new-inventory/index.htm (1), https://www.toyotaofcoolsprings.com/new-vehicles/ (1)"
+    },
+    {
+      "at": "2026-12-15T19:19:34.615Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.toyotaofcoolsprings.com/search/new-toyota/?tp=new (link, score 105)"
+    },
+    {
+      "at": "2026-12-15T19:19:51.817Z",
+      "level": "warn",
+      "message": "Blocked on https://www.toyotaofcoolsprings.com/search/new-toyota/?tp=new: Cloudflare-style browser challenge: \"Just a moment...\""
+    },
+    {
+      "at": "2026-12-15T19:19:51.818Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.toyotaofcoolsprings.com/new-toyota-specials-franklin-tn/ (link, score 50)"
+    },
+    {
+      "at": "2026-12-15T19:20:08.472Z",
+      "level": "warn",
+      "message": "Blocked on https://www.toyotaofcoolsprings.com/new-toyota-specials-franklin-tn/: Cloudflare-style browser challenge: \"Just a moment...\""
+    },
+    {
+      "at": "2026-12-15T19:20:08.473Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.toyotaofcoolsprings.com/search/new-toyota-franklin-tn/?cy=37067&tp=new (link, score 45)"
+    },
+    {
+      "at": "2026-12-15T19:20:26.384Z",
+      "level": "warn",
+      "message": "Blocked on https://www.toyotaofcoolsprings.com/search/new-toyota-franklin-tn/?cy=37067&tp=new: Cloudflare-style browser challenge: \"Just a moment...\""
+    },
+    {
+      "at": "2026-12-15T19:20:26.384Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.toyotaofcoolsprings.com/new-inventory/index.htm (common-path, score 1)"
+    },
+    {
+      "at": "2026-12-15T19:20:44.108Z",
+      "level": "warn",
+      "message": "Blocked on https://www.toyotaofcoolsprings.com/new-inventory/index.htm: Cloudflare-style browser challenge: \"Just a moment...\""
+    },
+    {
+      "at": "2026-12-15T19:20:44.109Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.toyotaofcoolsprings.com/new-vehicles/ (common-path, score 1)"
+    },
+    {
+      "at": "2026-12-15T19:21:01.641Z",
+      "level": "warn",
+      "message": "Blocked on https://www.toyotaofcoolsprings.com/new-vehicles/: Cloudflare-style browser challenge: \"Just a moment...\""
+    },
+    {
+      "at": "2026-12-15T19:21:01.641Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.toyotaofcoolsprings.com/searchnew.aspx (common-path, score 1)"
+    },
+    {
+      "at": "2026-12-15T19:21:02.531Z",
+      "level": "warn",
+      "message": "Blocked on https://www.toyotaofcoolsprings.com/searchnew.aspx: Site blocked this browser: \"Attention Required! | Cloudflare\""
+    },
+    {
+      "at": "2026-12-15T19:21:02.602Z",
+      "level": "warn",
+      "message": "BLOCKED: Site blocked this browser: \"Attention Required! | Cloudflare\""
+    },
+    {
+      "at": "2026-12-15T19:21:02.618Z",
+      "level": "info",
+      "message": "Finished with status BLOCKED / outcome BLOCKED in 91.8s"
+    }
+  ],
+  "startedAt": "2026-12-15T19:19:30.854Z",
+  "outcome": "BLOCKED",
+  "finishedAt": "2026-12-15T19:21:02.618Z",
+  "durationMs": 91761
+}

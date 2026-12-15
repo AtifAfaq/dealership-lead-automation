@@ -1,0 +1,298 @@
+{
+  "id": "853ff5e4-69dd-4f42-90e2-3481d2ac410f",
+  "url": "https://www.bobjohnsonchevy.com/",
+  "dryRun": false,
+  "status": "COMPLETED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:15:48.651Z",
+      "detail": "https://www.bobjohnsonchevy.com/",
+      "finishedAt": "2026-12-15T19:15:55.434Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:15:55.434Z",
+      "finishedAt": "2026-12-15T19:16:00.577Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:16:00.577Z",
+      "detail": "Vehicle 1: 2026 Chevrolet Equinox LT",
+      "finishedAt": "2026-12-15T19:16:00.577Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:16:00.577Z",
+      "detail": "https://www.rjchevrolet.com/new-Rochester-2026-Chevrolet-Equinox-LT-3GNAXHEG5TL438905",
+      "finishedAt": "2026-12-15T19:16:08.114Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:16:08.114Z",
+      "finishedAt": "2026-12-15T19:16:14.883Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:16:14.883Z",
+      "finishedAt": "2026-12-15T19:16:15.288Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:16:15.288Z",
+      "finishedAt": "2026-12-15T19:16:35.545Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:16:35.545Z",
+      "detail": "No reliable confirmation detected",
+      "finishedAt": "2026-12-15T19:16:35.631Z"
+    }
+  ],
+  "createdAt": "2026-12-15T19:15:48.482Z",
+  "result": {
+    "homepageUrl": "https://www.bobjohnsonchevy.com/",
+    "inventoryCandidates": [
+      "https://www.rjchevrolet.com/searchnew.aspx",
+      "https://www.rjchevrolet.com/new-vehicles-rochester/trucks",
+      "https://www.rjchevrolet.com/searchnew.aspx?yearrange=2026-2026&ModelAndTrim=Trax:2RS,1RS",
+      "https://www.rjchevrolet.com/searchnew.aspx?yearrange=2026-2026&ModelAndTrim=Silverado%201500:LT",
+      "https://www.rjchevrolet.com/searchnew.aspx?yearrange=2027-2027&ModelAndTrim=Equinox:LT"
+    ],
+    "finalHomepageUrl": "https://www.rjchevrolet.com/",
+    "dealerName": "Bob Johnson Chevrolet Rochester",
+    "dealerZip": "14615",
+    "inventoryUrl": "https://www.rjchevrolet.com/searchnew.aspx",
+    "vehicle": {
+      "title": "2026 Chevrolet Equinox LT",
+      "url": "https://www.rjchevrolet.com/new-Rochester-2026-Chevrolet-Equinox-LT-3GNAXHEG5TL438905",
+      "vin": "3GNAXHEG5TL438905",
+      "stockNumber": "DRT265752",
+      "price": "$32,664",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.rjchevrolet.com/new-Rochester-2026-Chevrolet-Equinox-LT-3GNAXHEG5TL438905",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"Confirm Availability\" with fields: firstName, lastName, email, phone, comments (score 115)",
+      "formLocation": "modal dialog on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "*First Name:",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "*Last Name:",
+          "value": "Lead"
+        },
+        {
+          "role": "email",
+          "name": "*Email:",
+          "value": "test@gmail.com"
+        },
+        {
+          "role": "phone",
+          "name": "*Phone:",
+          "value": "847-654-3210"
+        },
+        {
+          "role": "comments",
+          "name": "Comments:",
+          "value": "Hello, I am interested in this vehicle. Please confirm availability. (Automated test inquiry)"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://www.rjchevrolet.com/api/lead/save/bf18a757-eecd-4e6f-9b90-7c3226c64e3c",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "submissionState": "REQUEST_ACCEPTED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": false,
+      "evidence": [
+        {
+          "kind": "FORM_REPLACED",
+          "detail": "The inquiry form was hidden or replaced after submit",
+          "strong": false
+        },
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://www.rjchevrolet.com/api/lead/save/bf18a757-eecd-4e6f-9b90-7c3226c64e3c -> HTTP 200",
+          "strong": false
+        },
+        {
+          "kind": "CONFIRMATION_TEXT",
+          "detail": "Thank You!",
+          "strong": false
+        },
+        {
+          "kind": "CONFIRMATION_TEXT",
+          "detail": "An Experienced Internet Manager Will Contact You Shortly",
+          "strong": false
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/853ff5e4-69dd-4f42-90e2-3481d2ac410f/01-homepage.png",
+      "takenAt": "2026-12-15T19:15:54.968Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/853ff5e4-69dd-4f42-90e2-3481d2ac410f/02-inventory.png",
+      "takenAt": "2026-12-15T19:16:00.577Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/853ff5e4-69dd-4f42-90e2-3481d2ac410f/03-vehicle-details.png",
+      "takenAt": "2026-12-15T19:16:08.114Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/853ff5e4-69dd-4f42-90e2-3481d2ac410f/04-form-filled.png",
+      "takenAt": "2026-12-15T19:16:15.287Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/853ff5e4-69dd-4f42-90e2-3481d2ac410f/05-after-submit.png",
+      "takenAt": "2026-12-15T19:16:35.631Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T19:15:48.651Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.bobjohnsonchevy.com/"
+    },
+    {
+      "at": "2026-12-15T19:15:55.434Z",
+      "level": "info",
+      "message": "Dealer: Bob Johnson Chevrolet Rochester, ZIP: 14615"
+    },
+    {
+      "at": "2026-12-15T19:15:55.434Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T19:15:55.444Z",
+      "level": "info",
+      "message": "Found 157 links on homepage"
+    },
+    {
+      "at": "2026-12-15T19:15:55.452Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.rjchevrolet.com/searchnew.aspx (185), https://www.rjchevrolet.com/new-vehicles-rochester/trucks (85), https://www.rjchevrolet.com/searchnew.aspx?yearrange=2026-2026&ModelAndTrim=Trax:2RS,1RS (75), https://www.rjchevrolet.com/searchnew.aspx?yearrange=2026-2026&ModelAndTrim=Silverado%201500:LT (75), https://www.rjchevrolet.com/searchnew.aspx?yearrange=2027-2027&ModelAndTrim=Equinox:LT (75)"
+    },
+    {
+      "at": "2026-12-15T19:15:55.452Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.rjchevrolet.com/searchnew.aspx (link, score 185)"
+    },
+    {
+      "at": "2026-12-15T19:16:00.471Z",
+      "level": "info",
+      "message": "Inventory page https://www.rjchevrolet.com/searchnew.aspx lists 6 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T19:16:00.577Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 6 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T19:16:00.577Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2026 Chevrolet Equinox LT"
+    },
+    {
+      "at": "2026-12-15T19:16:00.577Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.rjchevrolet.com/new-Rochester-2026-Chevrolet-Equinox-LT-3GNAXHEG5TL438905"
+    },
+    {
+      "at": "2026-12-15T19:16:08.114Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T19:16:13.714Z",
+      "level": "info",
+      "message": "Found 1 inquiry button(s): \"Confirm Availability\""
+    },
+    {
+      "at": "2026-12-15T19:16:13.718Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"Confirm Availability\""
+    },
+    {
+      "at": "2026-12-15T19:16:14.883Z",
+      "level": "info",
+      "message": "Inquiry form: \"Confirm Availability\" with fields: firstName, lastName, email, phone, comments (score 115) (modal dialog on page)"
+    },
+    {
+      "at": "2026-12-15T19:16:14.883Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T19:16:15.195Z",
+      "level": "info",
+      "message": "Filled 5 field(s)"
+    },
+    {
+      "at": "2026-12-15T19:16:15.288Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T19:16:35.545Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T19:16:35.631Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation - No reliable confirmation detected"
+    },
+    {
+      "at": "2026-12-15T19:16:35.650Z",
+      "level": "info",
+      "message": "Finished with status COMPLETED / outcome NO_CONFIRMATION in 47.2s"
+    }
+  ],
+  "startedAt": "2026-12-15T19:15:48.483Z",
+  "outcome": "NO_CONFIRMATION",
+  "finishedAt": "2026-12-15T19:16:35.650Z",
+  "durationMs": 47162
+}

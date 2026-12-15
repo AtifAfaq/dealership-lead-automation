@@ -1,0 +1,314 @@
+{
+  "id": "7d68f277-fdab-4048-9236-f9ac78736cad",
+  "url": "https://www.toyotaofclermont.com/",
+  "dryRun": false,
+  "status": "COMPLETED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:16:38.015Z",
+      "detail": "https://www.toyotaofclermont.com/",
+      "finishedAt": "2026-12-15T19:16:45.408Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:16:45.408Z",
+      "finishedAt": "2026-12-15T19:16:48.764Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:16:48.764Z",
+      "detail": "Vehicle 1: 2026 Toyota Tacoma SR5 Double cab 5-ft bed",
+      "finishedAt": "2026-12-15T19:16:48.764Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:16:48.764Z",
+      "detail": "https://www.toyotaofclermont.com/vehicle/New/2026/Toyota/Tacoma/3TYLB5JN0TT142000/",
+      "finishedAt": "2026-12-15T19:16:53.177Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:16:53.177Z",
+      "finishedAt": "2026-12-15T19:17:00.103Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:17:00.103Z",
+      "finishedAt": "2026-12-15T19:17:00.997Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:17:00.997Z",
+      "finishedAt": "2026-12-15T19:17:13.301Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:17:13.301Z",
+      "detail": "Confirmed: A Toyota of Clermont team member will be in touch with you shortly.",
+      "finishedAt": "2026-12-15T19:17:13.389Z"
+    }
+  ],
+  "createdAt": "2026-12-15T19:16:37.852Z",
+  "result": {
+    "homepageUrl": "https://www.toyotaofclermont.com/",
+    "inventoryCandidates": [
+      "https://www.toyotaofclermont.com/new-vehicles/",
+      "https://www.toyotaofclermont.com/",
+      "https://www.toyotaofclermont.com/new-vehicles/?make=Toyota&body=Sedan&body=Van",
+      "https://www.toyotaofclermont.com/new-vehicles/?make=Toyota&model=Corolla&model=Corolla%20Hatchback&model=Corolla%20Hybrid",
+      "https://www.toyotaofclermont.com/new-vehicles/?make=Toyota&model=GR%20Corolla"
+    ],
+    "finalHomepageUrl": "https://www.toyotaofclermont.com/",
+    "dealerName": "Toyota of Clermont",
+    "dealerZip": "34711",
+    "inventoryUrl": "https://www.toyotaofclermont.com/new-vehicles/",
+    "vehicle": {
+      "title": "New 2026 Toyota Tacoma SR5 Double cab 5-ft bed",
+      "url": "https://www.toyotaofclermont.com/vehicle/New/2026/Toyota/Tacoma/3TYLB5JN0TT142000/",
+      "vin": "3TYLB5JN0TT142000",
+      "stockNumber": "6750060",
+      "price": "$44,182",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.toyotaofclermont.com/vehicle/New/2026/Toyota/Tacoma/3TYLB5JN0TT142000/",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"Ask a Question\" with fields: firstName, lastName, email, phone, comments (score 110)",
+      "formLocation": "on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "First",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "Last",
+          "value": "Lead"
+        },
+        {
+          "role": "email",
+          "name": "Enter Your Email *",
+          "value": "test@gmail.com"
+        },
+        {
+          "role": "phone",
+          "name": "Phone *",
+          "value": "847-654-3210"
+        },
+        {
+          "role": "comments",
+          "name": "Message",
+          "value": "Hello, I am interested in this vehicle. Please confirm availability. (Automated test inquiry)"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://www.toyotaofclermont.com/vehicle/New/2026/Toyota/Tacoma/3TYLB5JN0TT142000/",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "url": "https://ut.foureyes.io/webresources/usersession/endpageviewbeacon",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "submissionState": "CONFIRMED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": true,
+      "message": "A Toyota of Clermont team member will be in touch with you shortly.",
+      "evidence": [
+        {
+          "kind": "FORM_REPLACED",
+          "detail": "The inquiry form was hidden or replaced after submit",
+          "strong": false
+        },
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://www.toyotaofclermont.com/vehicle/New/2026/Toyota/Tacoma/3TYLB5JN0TT142000/ -> HTTP 200",
+          "strong": false
+        },
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://ut.foureyes.io/webresources/usersession/endpageviewbeacon -> HTTP 200",
+          "strong": false
+        },
+        {
+          "kind": "CONFIRMATION_URL",
+          "detail": "Navigated to https://www.toyotaofclermont.com/thank-you-ask-a-question/?leadid=621&title=Ask+a+Question&vin=3TYLB5JN0TT142000&yr=2026&make=Toyota&model=Tacoma",
+          "strong": false
+        },
+        {
+          "kind": "CONFIRMATION_TEXT",
+          "detail": "A Toyota of Clermont team member will be in touch with you shortly.",
+          "strong": true
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/7d68f277-fdab-4048-9236-f9ac78736cad/01-homepage.png",
+      "takenAt": "2026-12-15T19:16:45.345Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/7d68f277-fdab-4048-9236-f9ac78736cad/02-inventory.png",
+      "takenAt": "2026-12-15T19:16:48.764Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/7d68f277-fdab-4048-9236-f9ac78736cad/03-vehicle-details.png",
+      "takenAt": "2026-12-15T19:16:53.177Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/7d68f277-fdab-4048-9236-f9ac78736cad/04-form-filled.png",
+      "takenAt": "2026-12-15T19:17:00.997Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/7d68f277-fdab-4048-9236-f9ac78736cad/05-after-submit.png",
+      "takenAt": "2026-12-15T19:17:13.389Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T19:16:38.015Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.toyotaofclermont.com/"
+    },
+    {
+      "at": "2026-12-15T19:16:45.408Z",
+      "level": "info",
+      "message": "Dealer: Toyota of Clermont, ZIP: 34711"
+    },
+    {
+      "at": "2026-12-15T19:16:45.408Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T19:16:45.417Z",
+      "level": "info",
+      "message": "Found 244 links on homepage"
+    },
+    {
+      "at": "2026-12-15T19:16:45.422Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.toyotaofclermont.com/new-vehicles/ (130), https://www.toyotaofclermont.com/ (50), https://www.toyotaofclermont.com/new-vehicles/?make=Toyota&body=Sedan&body=Van (45), https://www.toyotaofclermont.com/new-vehicles/?make=Toyota&model=Corolla&model=Corolla%20Hatchback&model=Corolla%20Hybrid (45), https://www.toyotaofclermont.com/new-vehicles/?make=Toyota&model=GR%20Corolla (45)"
+    },
+    {
+      "at": "2026-12-15T19:16:45.422Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.toyotaofclermont.com/new-vehicles/ (link, score 130)"
+    },
+    {
+      "at": "2026-12-15T19:16:48.659Z",
+      "level": "info",
+      "message": "Inventory page https://www.toyotaofclermont.com/new-vehicles/ lists 24 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T19:16:48.764Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 24 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T19:16:48.764Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2026 Toyota Tacoma SR5 Double cab 5-ft bed"
+    },
+    {
+      "at": "2026-12-15T19:16:48.764Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.toyotaofclermont.com/vehicle/New/2026/Toyota/Tacoma/3TYLB5JN0TT142000/"
+    },
+    {
+      "at": "2026-12-15T19:16:53.177Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T19:16:58.941Z",
+      "level": "info",
+      "message": "Found 3 inquiry button(s): \"Ask A Question\", \"Contact Us\", \"SCHEDULE TEST DRIVE\""
+    },
+    {
+      "at": "2026-12-15T19:16:58.945Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"Ask A Question\""
+    },
+    {
+      "at": "2026-12-15T19:17:00.103Z",
+      "level": "info",
+      "message": "Inquiry form: \"Ask a Question\" with fields: firstName, lastName, email, phone, comments (score 110) (on page)"
+    },
+    {
+      "at": "2026-12-15T19:17:00.103Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T19:17:00.888Z",
+      "level": "info",
+      "message": "Filled 5 field(s)"
+    },
+    {
+      "at": "2026-12-15T19:17:00.997Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T19:17:09.075Z",
+      "level": "warn",
+      "message": "Submit click failed (locator.click: Timeout 8000ms exceeded.); using the form's own submit once"
+    },
+    {
+      "at": "2026-12-15T19:17:13.301Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T19:17:13.389Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation - Confirmed: A Toyota of Clermont team member will be in touch with you shortly."
+    },
+    {
+      "at": "2026-12-15T19:17:13.400Z",
+      "level": "info",
+      "message": "Finished with status COMPLETED / outcome SUCCESS in 35.5s"
+    }
+  ],
+  "startedAt": "2026-12-15T19:16:37.852Z",
+  "outcome": "SUCCESS",
+  "finishedAt": "2026-12-15T19:17:13.400Z",
+  "durationMs": 35545
+}
