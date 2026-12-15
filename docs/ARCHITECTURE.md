@@ -1,0 +1,84 @@
+# Architecture and configuration (full detail)
+
+[Back to README](../README.md)
+
+## Backend modules (`backend/src`)
+
+| Path | Responsibility |
+| --- | --- |
+| `server.ts`, `app.ts` | Express setup, CORS, error handling, static screenshots, graceful shutdown |
+| `routes/`, `controllers/` | REST endpoints |
+| `services/automation-service.ts` | Validates input, applies the duplicate guard, creates and queues jobs |
+| `services/job-queue.ts` | Bounded-concurrency FIFO queue (default: one browser job at a time) |
+| `services/job-store.ts` | In-memory + JSON-file job store; survives restarts, purges expired jobs |
+| `services/submission-guard.ts` | Records every real submission per domain *before* clicking submit; refuses repeats |
+| `services/automation-runner.ts` | Runs the stages, enforces the job time limit, maps errors to truthful outcomes |
+| `automation/browser.ts` | Chromium lifecycle, per-job contexts, navigation retries, overlay dismissal |
+| `automation/discovery.ts` | Scores homepage links to find new-vehicle inventory (sitemap and platform fallbacks) |
+| `automation/inventory.ts` | Recognizes new-vehicle listing links (VIN, VDP URL patterns, year/make text) |
+| `automation/vehicle.ts` | Opens the vehicle details page and reads title, VIN, stock number, price |
+| `automation/inquiry.ts` | Finds the lead form (page, modal, iframe, behind "Check availability"), fills and submits once |
+| `automation/form-fields.ts` | Pure field classifier and form scorer (name/email/phone/ZIP/comments/consent) |
+| `automation/verification.ts` | Collects confirmation evidence after submit |
+| `automation/blockers.ts` | Detects CAPTCHA, bot walls and access-denied pages |
+| `automation/dealer-info.ts` | Reads dealer name and ZIP from JSON-LD, microdata or address text |
+| `config/` | All settings and the test lead, from environment variables |
+
+## How submission is verified
+
+The runner tracks the submission state precisely: `FORM_FILLED` → `SUBMIT_CLICKED` → `REQUEST_SENT` (a network request carrying the lead's email/phone left the page) → `REQUEST_ACCEPTED` (that request got a 2xx/3xx) → `CONFIRMED`.
+
+**SUCCESS requires strong evidence**, meaning one of:
+
+- New acknowledgement text ("Thank you, your request has been received", "A sales consultant will contact you", …) that was **not on the page before submit**, in the form's own frame, **corroborated** by the form disappearing, a lead request being accepted, or a navigation to a confirmation URL; or
+- A navigation to a confirmation page (`/thank-you`, `/confirmation`, …) whose text acknowledges the request.
+
+A 2xx response alone, a hidden form alone, or a click alone is only supporting evidence and results in **NO CONFIRMATION**. Validation errors and error messages are captured as evidence too. Chat widgets and boilerplate ("Thank you for visiting") are ignored. If anything goes wrong after the submit click (timeout, crash), the result is NO CONFIRMATION, never SUCCESS, and the submit is never retried.
+
+## Safety
+
+- One submit click per job; never retried after a click.
+- A domain that received a real test inquiry is refused for 30 days (`RESUBMIT_COOLDOWN_HOURS`). The record is written *before* the click.
+- Jobs interrupted by a server restart are marked FAILED, never resumed.
+- Dry-run mode (API and CLI only, for development) fills the form but never submits: `"dryRun": true` in the start request, `npm run cli -- <url> --dry-run`, or `FORCE_DRY_RUN=true` server-wide. The dashboard always runs real tests.
+- CAPTCHA and bot protection are reported as BLOCKED, never bypassed.
+- Honeypot (off-screen/hidden) fields and forms asking for sensitive data (SSN, DOB, income) are never filled.
+- Private/loopback targets are rejected by the API.
+
+## Configuration (environment variables)
+
+`npm install` in `backend/` runs `playwright install chromium`. On Linux servers without the system libraries run `npx playwright install --with-deps chromium`, or use the Docker image (`backend/Dockerfile`, based on `mcr.microsoft.com/playwright`). To use another Chromium binary set `BROWSER_EXECUTABLE_PATH`. Set `BROWSER_HEADLESS=false` to watch the browser locally.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `3000` | HTTP port |
+| `ALLOWED_ORIGINS` | `http://localhost:4200` | CORS origins, comma separated (`*` for any) |
+| `PUBLIC_BASE_URL` | request host | Base URL for screenshot links |
+| `DATA_DIR` | `./data` | Jobs, screenshots and the submission log |
+| `JOB_CONCURRENCY` | `1` | Parallel browser jobs |
+| `JOB_MAX_QUEUE` | `20` | Max waiting jobs |
+| `JOB_TIMEOUT_MS` | `240000` | Hard limit per job |
+| `JOB_RETENTION_HOURS` | `72` | Finished jobs and screenshots are deleted after this |
+| `NAVIGATION_TIMEOUT_MS` | `45000` | Page navigation timeout |
+| `ACTION_TIMEOUT_MS` | `10000` | Click/fill timeout |
+| `NAVIGATION_RETRIES` | `2` | Retries for transient navigation errors |
+| `CONFIRMATION_TIMEOUT_MS` | `20000` | How long to watch for confirmation after submit |
+| `BROWSER_HEADLESS` | `true` | Headless Chromium |
+| `BROWSER_EXECUTABLE_PATH` | Playwright's | Custom Chromium binary |
+| `BROWSER_BLOCK_HEAVY_RESOURCES` | `false` | Block images/fonts/media on small hosts |
+| `RESUBMIT_COOLDOWN_HOURS` | `720` | Duplicate guard window per domain |
+| `FORCE_DRY_RUN` | `false` | Never submit, server-wide |
+| `LEAD_FIRST_NAME`, `LEAD_LAST_NAME`, `LEAD_EMAIL`, `LEAD_PHONE`, `LEAD_FALLBACK_ZIP` | Test / Lead / test@gmail.com / 847-654-3210 / none | Test lead values; ZIP is discovered from the dealer's public address |
+
+## API
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `POST` | `/api/automation/start` | Body `{ "url": "https://dealer.com", "dryRun": false }` → `202 { jobId, status, statusUrl }`. `400` invalid URL, `409` already submitted / running, `503` queue full |
+| `GET` | `/api/automation/status/:jobId` | Job status, stages, result, evidence, screenshots, logs |
+| `GET` | `/api/automation/report/:jobId` | The same report as a downloadable JSON file |
+| `GET` | `/api/automation/jobs` | Recent jobs |
+| `GET` | `/api/health` | Health and queue size |
+
+Job `status` is one of `QUEUED`, `RUNNING`, `COMPLETED`, `BLOCKED`, `FAILED`; `outcome` is `SUCCESS`, `BLOCKED`, `NO_CONFIRMATION` or `FAILED`.
+
