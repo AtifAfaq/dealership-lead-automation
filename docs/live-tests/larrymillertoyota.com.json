@@ -1,0 +1,97 @@
+{
+  "id": "361816a8-920f-4a8d-90d3-4798e0c5687b",
+  "url": "https://www.larrymillertoyota.com/",
+  "dryRun": false,
+  "status": "BLOCKED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "FAILED",
+      "startedAt": "2026-12-15T19:21:08.583Z",
+      "detail": "https://www.larrymillertoyota.com/"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "SKIPPED"
+    }
+  ],
+  "createdAt": "2026-12-15T19:21:08.418Z",
+  "result": {
+    "homepageUrl": "https://www.larrymillertoyota.com/",
+    "inventoryCandidates": [],
+    "finalHomepageUrl": "https://www.larrymillertoyota.com/",
+    "blocker": {
+      "kind": "ACCESS_DENIED",
+      "detail": "Akamai access denied: \"Access Denied\"",
+      "url": "https://www.larrymillertoyota.com/"
+    },
+    "error": "Akamai access denied: \"Access Denied\""
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/361816a8-920f-4a8d-90d3-4798e0c5687b/01-homepage.png",
+      "takenAt": "2026-12-15T19:21:09.574Z"
+    },
+    {
+      "stage": "failure",
+      "file": "02-failure.png",
+      "url": "/artifacts/361816a8-920f-4a8d-90d3-4798e0c5687b/02-failure.png",
+      "takenAt": "2026-12-15T19:21:09.637Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T19:21:08.583Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.larrymillertoyota.com/"
+    },
+    {
+      "at": "2026-12-15T19:21:09.637Z",
+      "level": "warn",
+      "message": "BLOCKED: Akamai access denied: \"Access Denied\""
+    },
+    {
+      "at": "2026-12-15T19:21:09.643Z",
+      "level": "info",
+      "message": "Finished with status BLOCKED / outcome BLOCKED in 1.2s"
+    }
+  ],
+  "startedAt": "2026-12-15T19:21:08.419Z",
+  "outcome": "BLOCKED",
+  "finishedAt": "2026-12-15T19:21:09.643Z",
+  "durationMs": 1221
+}

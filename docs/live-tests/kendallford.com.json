@@ -1,0 +1,303 @@
+{
+  "id": "627e9f61-0d27-42de-944b-e06d757e4a77",
+  "url": "https://www.kendallford.com/",
+  "dryRun": false,
+  "status": "COMPLETED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:18:48.907Z",
+      "detail": "https://www.kendallford.com/",
+      "finishedAt": "2026-12-15T19:18:52.749Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:18:52.749Z",
+      "finishedAt": "2026-12-15T19:18:55.979Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:18:55.979Z",
+      "detail": "Vehicle 1: 2026 Ford Bronco Sport Big Bend",
+      "finishedAt": "2026-12-15T19:18:55.979Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:18:55.979Z",
+      "detail": "https://www.kendallford.com/inventory/new-2026-ford-bronco-sport-big-bend-4wd-4d-sport-utility-3fmcr9bn0tre52675/",
+      "finishedAt": "2026-12-15T19:18:58.547Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:18:58.547Z",
+      "finishedAt": "2026-12-15T19:19:07.679Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:19:07.679Z",
+      "finishedAt": "2026-12-15T19:19:08.168Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:19:08.168Z",
+      "finishedAt": "2026-12-15T19:19:28.644Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:19:28.644Z",
+      "detail": "No reliable confirmation detected",
+      "finishedAt": "2026-12-15T19:19:28.709Z"
+    }
+  ],
+  "createdAt": "2026-12-15T19:18:48.695Z",
+  "result": {
+    "homepageUrl": "https://www.kendallford.com/",
+    "inventoryCandidates": [
+      "https://www.kendallford.com/new-vehicles/",
+      "https://www.kendallford.com/new-vehicles/custom-trucks/",
+      "https://www.kendallford.com/new-vehicles/hennessey-performance/",
+      "https://www.kendallford.com/new-vehicles/hybrids-evs/",
+      "https://www.kendallford.com/new-vehicles/explorer-hybrid/"
+    ],
+    "finalHomepageUrl": "https://www.kendallford.com/",
+    "dealerName": "Kendall Ford of Eugene",
+    "dealerZip": "97401",
+    "inventoryUrl": "https://www.kendallford.com/new-vehicles/",
+    "vehicle": {
+      "title": "NEW 2026 Ford Bronco Sport Big Bend 4WD 4D Sport Utility",
+      "url": "https://www.kendallford.com/inventory/new-2026-ford-bronco-sport-big-bend-4wd-4d-sport-utility-3fmcr9bn0tre52675/",
+      "vin": "3FMCR9BN0TRE52675",
+      "stockNumber": "F45978",
+      "price": "$36,175",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.kendallford.com/inventory/new-2026-ford-bronco-sport-big-bend-4wd-4d-sport-utility-3fmcr9bn0tre52675/",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"CHECK AVAILABILITY\" with fields: firstName, lastName, email, phone, zip (score 103)",
+      "formLocation": "modal dialog on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "First Name*",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "Last Name*",
+          "value": "Lead"
+        },
+        {
+          "role": "email",
+          "name": "Email*",
+          "value": "test@gmail.com"
+        },
+        {
+          "role": "phone",
+          "name": "Phone",
+          "value": "(847) 654-3210"
+        },
+        {
+          "role": "zip",
+          "name": "Zip Code*",
+          "value": "97401"
+        },
+        {
+          "role": "contactPreference",
+          "name": "input_199",
+          "value": "Email"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://www.kendallford.com/inventory/new-2026-ford-bronco-sport-big-bend-4wd-4d-sport-utility-3fmcr9bn0tre52675/",
+          "method": "POST",
+          "status": 404
+        }
+      ],
+      "submissionState": "REQUEST_SENT",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": false,
+      "evidence": [
+        {
+          "kind": "FORM_REPLACED",
+          "detail": "The inquiry form was hidden or replaced after submit",
+          "strong": false
+        },
+        {
+          "kind": "ERROR_TEXT",
+          "detail": "POST https://www.kendallford.com/inventory/new-2026-ford-bronco-sport-big-bend-4wd-4d-sport-utility-3fmcr9bn0tre52675/ -> HTTP 404",
+          "strong": false
+        },
+        {
+          "kind": "ERROR_TEXT",
+          "detail": "There is an error with the reCAPTCHA. Please try again.",
+          "strong": false
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/627e9f61-0d27-42de-944b-e06d757e4a77/01-homepage.png",
+      "takenAt": "2026-12-15T19:18:52.529Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/627e9f61-0d27-42de-944b-e06d757e4a77/02-inventory.png",
+      "takenAt": "2026-12-15T19:18:55.979Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/627e9f61-0d27-42de-944b-e06d757e4a77/03-vehicle-details.png",
+      "takenAt": "2026-12-15T19:18:58.547Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/627e9f61-0d27-42de-944b-e06d757e4a77/04-form-filled.png",
+      "takenAt": "2026-12-15T19:19:08.168Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/627e9f61-0d27-42de-944b-e06d757e4a77/05-after-submit.png",
+      "takenAt": "2026-12-15T19:19:28.709Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T19:18:48.907Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.kendallford.com/"
+    },
+    {
+      "at": "2026-12-15T19:18:52.749Z",
+      "level": "info",
+      "message": "Dealer: Kendall Ford of Eugene, ZIP: 97401"
+    },
+    {
+      "at": "2026-12-15T19:18:52.749Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T19:18:52.776Z",
+      "level": "info",
+      "message": "Found 446 links on homepage"
+    },
+    {
+      "at": "2026-12-15T19:18:52.785Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.kendallford.com/new-vehicles/ (205), https://www.kendallford.com/new-vehicles/custom-trucks/ (105), https://www.kendallford.com/new-vehicles/hennessey-performance/ (45), https://www.kendallford.com/new-vehicles/hybrids-evs/ (45), https://www.kendallford.com/new-vehicles/explorer-hybrid/ (45)"
+    },
+    {
+      "at": "2026-12-15T19:18:52.785Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.kendallford.com/new-vehicles/ (link, score 205)"
+    },
+    {
+      "at": "2026-12-15T19:18:55.826Z",
+      "level": "info",
+      "message": "Inventory page https://www.kendallford.com/new-vehicles/ lists 20 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T19:18:55.979Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 20 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T19:18:55.979Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2026 Ford Bronco Sport Big Bend"
+    },
+    {
+      "at": "2026-12-15T19:18:55.979Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.kendallford.com/inventory/new-2026-ford-bronco-sport-big-bend-4wd-4d-sport-utility-3fmcr9bn0tre52675/"
+    },
+    {
+      "at": "2026-12-15T19:18:58.547Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T19:19:06.410Z",
+      "level": "info",
+      "message": "Found 3 inquiry button(s): \"CHECK AVAILABILITY\", \"Contact Us\", \"SCHEDULE TEST DRIVE\""
+    },
+    {
+      "at": "2026-12-15T19:19:06.417Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"CHECK AVAILABILITY\""
+    },
+    {
+      "at": "2026-12-15T19:19:07.679Z",
+      "level": "info",
+      "message": "Inquiry form: \"CHECK AVAILABILITY\" with fields: firstName, lastName, email, phone, zip (score 103) (modal dialog on page)"
+    },
+    {
+      "at": "2026-12-15T19:19:07.679Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T19:19:08.114Z",
+      "level": "info",
+      "message": "Filled 6 field(s)"
+    },
+    {
+      "at": "2026-12-15T19:19:08.168Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T19:19:08.190Z",
+      "level": "warn",
+      "message": "No submit button identified; submitting the form element"
+    },
+    {
+      "at": "2026-12-15T19:19:28.644Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T19:19:28.709Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation - No reliable confirmation detected"
+    },
+    {
+      "at": "2026-12-15T19:19:28.719Z",
+      "level": "info",
+      "message": "Finished with status COMPLETED / outcome NO_CONFIRMATION in 40.0s"
+    }
+  ],
+  "startedAt": "2026-12-15T19:18:48.695Z",
+  "outcome": "NO_CONFIRMATION",
+  "finishedAt": "2026-12-15T19:19:28.719Z",
+  "durationMs": 40021
+}

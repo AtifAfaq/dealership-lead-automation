@@ -1,0 +1,313 @@
+{
+  "id": "f94e56cc-724f-4c0f-b3e9-a4aeacdcae57",
+  "url": "https://www.pattypeckhonda.com/",
+  "dryRun": false,
+  "status": "COMPLETED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:14:38.889Z",
+      "detail": "https://www.pattypeckhonda.com/",
+      "finishedAt": "2026-12-15T19:15:00.852Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:15:00.852Z",
+      "finishedAt": "2026-12-15T19:15:07.004Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:15:07.004Z",
+      "detail": "Vehicle 1: 2027 Honda Civic Sedan LX",
+      "finishedAt": "2026-12-15T19:15:07.004Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:15:07.004Z",
+      "detail": "https://www.pattypeckhonda.com/inventory/new-2027-honda-civic-sedan-lx-fwd-4dr-car-2hgfe2f27vh510009/",
+      "finishedAt": "2026-12-15T19:15:15.532Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:15:15.532Z",
+      "finishedAt": "2026-12-15T19:15:24.352Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:15:24.352Z",
+      "finishedAt": "2026-12-15T19:15:24.773Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:15:24.773Z",
+      "finishedAt": "2026-12-15T19:15:45.318Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:15:45.318Z",
+      "detail": "No reliable confirmation detected",
+      "finishedAt": "2026-12-15T19:15:45.391Z"
+    }
+  ],
+  "createdAt": "2026-12-15T19:14:38.713Z",
+  "result": {
+    "homepageUrl": "https://www.pattypeckhonda.com/",
+    "inventoryCandidates": [
+      "https://www.pattypeckhonda.com/new-vehicles/",
+      "https://www.pattypeckhonda.com/",
+      "https://www.pattypeckhonda.com/new-vehicles/cars-sedans/",
+      "https://www.pattypeckhonda.com/new-vehicles/accord-sedan/",
+      "https://www.pattypeckhonda.com/new-vehicles/civic-sedan/"
+    ],
+    "finalHomepageUrl": "https://www.pattypeckhonda.com/",
+    "dealerName": "Patty Peck Honda",
+    "dealerZip": "39157",
+    "inventoryUrl": "https://www.pattypeckhonda.com/new-vehicles/",
+    "vehicle": {
+      "title": "NEW 2027 Honda Civic Sedan LX FWD",
+      "url": "https://www.pattypeckhonda.com/inventory/new-2027-honda-civic-sedan-lx-fwd-4dr-car-2hgfe2f27vh510009/",
+      "vin": "2HGFE2F27VH510009",
+      "stockNumber": "VH510009",
+      "price": "$26,745",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.pattypeckhonda.com/inventory/new-2027-honda-civic-sedan-lx-fwd-4dr-car-2hgfe2f27vh510009/",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"New 2027 Honda Civic Sedan LX\" with fields: firstName, lastName, contactPreference, email, phone, comments (score 110)",
+      "formLocation": "modal dialog on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "First Name*",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "Last Name*",
+          "value": "Lead"
+        },
+        {
+          "role": "contactPreference",
+          "name": "Preferred Method of Contact",
+          "value": "Email"
+        },
+        {
+          "role": "email",
+          "name": "Email*",
+          "value": "test@gmail.com"
+        },
+        {
+          "role": "phone",
+          "name": "Phone",
+          "value": "(847) 654-3210"
+        },
+        {
+          "role": "comments",
+          "name": "Message",
+          "value": "Hello, I am interested in this vehicle. Please confirm availability. (Automated test inquiry)"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://c1.orb.ee/collect",
+          "method": "POST",
+          "status": 200
+        },
+        {
+          "url": "https://www.pattypeckhonda.com/inventory/new-2027-honda-civic-sedan-lx-fwd-4dr-car-2hgfe2f27vh510009/",
+          "method": "POST",
+          "status": 404
+        }
+      ],
+      "submissionState": "REQUEST_ACCEPTED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": false,
+      "evidence": [
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://c1.orb.ee/collect -> HTTP 200",
+          "strong": false
+        },
+        {
+          "kind": "FORM_REPLACED",
+          "detail": "The inquiry form was hidden or replaced after submit",
+          "strong": false
+        },
+        {
+          "kind": "ERROR_TEXT",
+          "detail": "POST https://www.pattypeckhonda.com/inventory/new-2027-honda-civic-sedan-lx-fwd-4dr-car-2hgfe2f27vh510009/ -> HTTP 404",
+          "strong": false
+        },
+        {
+          "kind": "ERROR_TEXT",
+          "detail": "There is an error with the reCAPTCHA. Please try again.",
+          "strong": false
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/f94e56cc-724f-4c0f-b3e9-a4aeacdcae57/01-homepage.png",
+      "takenAt": "2026-12-15T19:15:00.788Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/f94e56cc-724f-4c0f-b3e9-a4aeacdcae57/02-inventory.png",
+      "takenAt": "2026-12-15T19:15:07.004Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/f94e56cc-724f-4c0f-b3e9-a4aeacdcae57/03-vehicle-details.png",
+      "takenAt": "2026-12-15T19:15:15.532Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/f94e56cc-724f-4c0f-b3e9-a4aeacdcae57/04-form-filled.png",
+      "takenAt": "2026-12-15T19:15:24.773Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/f94e56cc-724f-4c0f-b3e9-a4aeacdcae57/05-after-submit.png",
+      "takenAt": "2026-12-15T19:15:45.391Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T19:14:38.889Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.pattypeckhonda.com/"
+    },
+    {
+      "at": "2026-12-15T19:15:00.852Z",
+      "level": "info",
+      "message": "Dealer: Patty Peck Honda, ZIP: 39157"
+    },
+    {
+      "at": "2026-12-15T19:15:00.852Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T19:15:00.871Z",
+      "level": "info",
+      "message": "Found 485 links on homepage"
+    },
+    {
+      "at": "2026-12-15T19:15:00.880Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.pattypeckhonda.com/new-vehicles/ (205), https://www.pattypeckhonda.com/ (50), https://www.pattypeckhonda.com/new-vehicles/cars-sedans/ (45), https://www.pattypeckhonda.com/new-vehicles/accord-sedan/ (45), https://www.pattypeckhonda.com/new-vehicles/civic-sedan/ (45)"
+    },
+    {
+      "at": "2026-12-15T19:15:00.880Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.pattypeckhonda.com/new-vehicles/ (link, score 205)"
+    },
+    {
+      "at": "2026-12-15T19:15:06.858Z",
+      "level": "info",
+      "message": "Inventory page https://www.pattypeckhonda.com/new-vehicles/ lists 20 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T19:15:07.004Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 20 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T19:15:07.004Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2027 Honda Civic Sedan LX"
+    },
+    {
+      "at": "2026-12-15T19:15:07.004Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.pattypeckhonda.com/inventory/new-2027-honda-civic-sedan-lx-fwd-4dr-car-2hgfe2f27vh510009/"
+    },
+    {
+      "at": "2026-12-15T19:15:15.532Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T19:15:22.925Z",
+      "level": "info",
+      "message": "Found 2 inquiry button(s): \"Get Today's Price\", \"Contact Us\""
+    },
+    {
+      "at": "2026-12-15T19:15:22.929Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"Get Today's Price\""
+    },
+    {
+      "at": "2026-12-15T19:15:24.352Z",
+      "level": "info",
+      "message": "Inquiry form: \"New 2027 Honda Civic Sedan LX\" with fields: firstName, lastName, contactPreference, email, phone, comments (score 110) (modal dialog on page)"
+    },
+    {
+      "at": "2026-12-15T19:15:24.352Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T19:15:24.707Z",
+      "level": "info",
+      "message": "Filled 6 field(s)"
+    },
+    {
+      "at": "2026-12-15T19:15:24.773Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T19:15:24.811Z",
+      "level": "warn",
+      "message": "No submit button identified; submitting the form element"
+    },
+    {
+      "at": "2026-12-15T19:15:45.318Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T19:15:45.391Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation - No reliable confirmation detected"
+    },
+    {
+      "at": "2026-12-15T19:15:45.412Z",
+      "level": "info",
+      "message": "Finished with status COMPLETED / outcome NO_CONFIRMATION in 66.7s"
+    }
+  ],
+  "startedAt": "2026-12-15T19:14:38.714Z",
+  "outcome": "NO_CONFIRMATION",
+  "finishedAt": "2026-12-15T19:15:45.412Z",
+  "durationMs": 66694
+}

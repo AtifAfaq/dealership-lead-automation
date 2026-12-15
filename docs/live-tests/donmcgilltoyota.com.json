@@ -1,0 +1,318 @@
+{
+  "id": "b7fc38a0-b7c2-4189-9c41-1fbbcb757a14",
+  "url": "https://www.donmcgilltoyota.com/",
+  "dryRun": false,
+  "status": "COMPLETED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:13:27.400Z",
+      "detail": "https://www.donmcgilltoyota.com/",
+      "finishedAt": "2026-12-15T19:13:32.391Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:13:32.391Z",
+      "finishedAt": "2026-12-15T19:13:42.716Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:13:42.716Z",
+      "detail": "Vehicle 1: 2026 Toyota bZ XLE Sport Utility VIN",
+      "finishedAt": "2026-12-15T19:13:42.716Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:13:42.716Z",
+      "detail": "https://www.donmcgilltoyota.com/vehicle/New/2026/Toyota/bZ/JTMBCAEB4TA009363/",
+      "finishedAt": "2026-12-15T19:13:47.204Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:13:47.204Z",
+      "finishedAt": "2026-12-15T19:14:06.812Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:14:06.812Z",
+      "finishedAt": "2026-12-15T19:14:07.192Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:14:07.192Z",
+      "finishedAt": "2026-12-15T19:14:35.872Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:14:35.872Z",
+      "detail": "No reliable confirmation detected",
+      "finishedAt": "2026-12-15T19:14:35.951Z"
+    }
+  ],
+  "createdAt": "2026-12-15T19:13:27.097Z",
+  "result": {
+    "homepageUrl": "https://www.donmcgilltoyota.com/",
+    "inventoryCandidates": [
+      "https://www.donmcgilltoyota.com/new-vehicles/",
+      "https://www.donmcgilltoyota.com/new-vehicles/new-toyota-sedans-for-sale-in-houston-tx/",
+      "https://www.donmcgilltoyota.com/new-vehicles/new-toyota-suv-for-sale-in-houston-tx/",
+      "https://www.donmcgilltoyota.com/new-vehicles/new-toyota-trucks-for-sale-in-houston-tx/",
+      "https://www.donmcgilltoyota.com/"
+    ],
+    "finalHomepageUrl": "https://www.donmcgilltoyota.com/",
+    "dealerName": "Don McGill Toyota",
+    "dealerZip": "77079",
+    "inventoryUrl": "https://www.donmcgilltoyota.com/new-vehicles/",
+    "vehicle": {
+      "title": "New 2026 Toyota bZ XLE",
+      "url": "https://www.donmcgilltoyota.com/vehicle/New/2026/Toyota/bZ/JTMBCAEB4TA009363/",
+      "vin": "JTMBCAEB4TA009363",
+      "stockNumber": "13609",
+      "price": "$43,663",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.donmcgilltoyota.com/vehicle/New/2026/Toyota/bZ/JTMBCAEB4TA009363/",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"Schedule Test Drive\" with fields: firstName, lastName, email, phone (score 75)",
+      "formLocation": "on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "First",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "Last",
+          "value": "Lead"
+        },
+        {
+          "role": "email",
+          "name": "Email",
+          "value": "test@gmail.com"
+        },
+        {
+          "role": "phone",
+          "name": "Phone *",
+          "value": "847-654-3210"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://www.donmcgilltoyota.com/vehicle/New/2026/Toyota/bZ/JTMBCAEB4TA009363/",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "submissionState": "REQUEST_ACCEPTED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": false,
+      "evidence": [
+        {
+          "kind": "FORM_REPLACED",
+          "detail": "The inquiry form was hidden or replaced after submit",
+          "strong": false
+        },
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://www.donmcgilltoyota.com/vehicle/New/2026/Toyota/bZ/JTMBCAEB4TA009363/ -> HTTP 200",
+          "strong": false
+        },
+        {
+          "kind": "VALIDATION_ERROR",
+          "detail": "Please complete all required fields. Errors highlighted below.",
+          "strong": false
+        },
+        {
+          "kind": "VALIDATION_ERROR",
+          "detail": "This field is required.",
+          "strong": false
+        },
+        {
+          "kind": "VALIDATION_ERROR",
+          "detail": "This field is required.Referral IDCommentsThis field is for validation purposes and should be left unchanged.",
+          "strong": false
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/b7fc38a0-b7c2-4189-9c41-1fbbcb757a14/01-homepage.png",
+      "takenAt": "2026-12-15T19:13:32.316Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/b7fc38a0-b7c2-4189-9c41-1fbbcb757a14/02-inventory.png",
+      "takenAt": "2026-12-15T19:13:42.716Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/b7fc38a0-b7c2-4189-9c41-1fbbcb757a14/03-vehicle-details.png",
+      "takenAt": "2026-12-15T19:13:47.204Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/b7fc38a0-b7c2-4189-9c41-1fbbcb757a14/04-form-filled.png",
+      "takenAt": "2026-12-15T19:14:07.192Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/b7fc38a0-b7c2-4189-9c41-1fbbcb757a14/05-after-submit.png",
+      "takenAt": "2026-12-15T19:14:35.951Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T19:13:27.400Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.donmcgilltoyota.com/"
+    },
+    {
+      "at": "2026-12-15T19:13:32.391Z",
+      "level": "info",
+      "message": "Dealer: Don McGill Toyota, ZIP: 77079"
+    },
+    {
+      "at": "2026-12-15T19:13:32.391Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T19:13:32.405Z",
+      "level": "info",
+      "message": "Found 284 links on homepage"
+    },
+    {
+      "at": "2026-12-15T19:13:32.418Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.donmcgilltoyota.com/new-vehicles/ (130), https://www.donmcgilltoyota.com/new-vehicles/new-toyota-sedans-for-sale-in-houston-tx/ (115), https://www.donmcgilltoyota.com/new-vehicles/new-toyota-suv-for-sale-in-houston-tx/ (115), https://www.donmcgilltoyota.com/new-vehicles/new-toyota-trucks-for-sale-in-houston-tx/ (115), https://www.donmcgilltoyota.com/ (50)"
+    },
+    {
+      "at": "2026-12-15T19:13:32.418Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.donmcgilltoyota.com/new-vehicles/ (link, score 130)"
+    },
+    {
+      "at": "2026-12-15T19:13:42.571Z",
+      "level": "info",
+      "message": "Inventory page https://www.donmcgilltoyota.com/new-vehicles/ lists 24 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T19:13:42.716Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 24 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T19:13:42.716Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2026 Toyota bZ XLE Sport Utility VIN"
+    },
+    {
+      "at": "2026-12-15T19:13:42.716Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.donmcgilltoyota.com/vehicle/New/2026/Toyota/bZ/JTMBCAEB4TA009363/"
+    },
+    {
+      "at": "2026-12-15T19:13:47.204Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T19:13:52.966Z",
+      "level": "info",
+      "message": "Found 3 inquiry button(s): \"CHECK AVAILABILITY\", \"Contact Us\", \"SCHEDULE TEST DRIVE\""
+    },
+    {
+      "at": "2026-12-15T19:13:52.971Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"CHECK AVAILABILITY\""
+    },
+    {
+      "at": "2026-12-15T19:14:01.580Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"Contact Us\""
+    },
+    {
+      "at": "2026-12-15T19:14:05.624Z",
+      "level": "warn",
+      "message": "Inquiry button \"Contact Us\" did not open a form: locator.click: Timeout 4000ms exceeded."
+    },
+    {
+      "at": "2026-12-15T19:14:05.634Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"SCHEDULE TEST DRIVE\""
+    },
+    {
+      "at": "2026-12-15T19:14:06.812Z",
+      "level": "info",
+      "message": "Inquiry form: \"Schedule Test Drive\" with fields: firstName, lastName, email, phone (score 75) (on page)"
+    },
+    {
+      "at": "2026-12-15T19:14:06.812Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T19:14:07.068Z",
+      "level": "info",
+      "message": "Filled 4 field(s)"
+    },
+    {
+      "at": "2026-12-15T19:14:07.192Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T19:14:15.281Z",
+      "level": "warn",
+      "message": "Submit click failed (locator.click: Timeout 8000ms exceeded.); using the form's own submit once"
+    },
+    {
+      "at": "2026-12-15T19:14:35.872Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T19:14:35.951Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation - No reliable confirmation detected"
+    },
+    {
+      "at": "2026-12-15T19:14:35.966Z",
+      "level": "info",
+      "message": "Finished with status COMPLETED / outcome NO_CONFIRMATION in 68.9s"
+    }
+  ],
+  "startedAt": "2026-12-15T19:13:27.098Z",
+  "outcome": "NO_CONFIRMATION",
+  "finishedAt": "2026-12-15T19:14:35.966Z",
+  "durationMs": 68863
+}

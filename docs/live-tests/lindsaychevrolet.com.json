@@ -1,0 +1,293 @@
+{
+  "id": "b1fb8307-0236-4b2a-bac2-2fc0b3d62f3f",
+  "url": "https://www.lindsaychevrolet.com/",
+  "dryRun": false,
+  "status": "COMPLETED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:17:16.134Z",
+      "detail": "https://www.lindsaychevrolet.com/",
+      "finishedAt": "2026-12-15T19:17:24.512Z"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:17:24.512Z",
+      "finishedAt": "2026-12-15T19:17:28.423Z"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:17:28.423Z",
+      "detail": "Vehicle 1: 2026 Chevrolet Colorado LT",
+      "finishedAt": "2026-12-15T19:17:28.424Z"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:17:28.424Z",
+      "detail": "https://www.lindsaychevrolet.com/new-Woodbridge-2026-Chevrolet-Colorado-LT-1GCPTCEK6T1118781",
+      "finishedAt": "2026-12-15T19:17:33.742Z"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:17:33.742Z",
+      "finishedAt": "2026-12-15T19:17:40.952Z"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:17:40.952Z",
+      "finishedAt": "2026-12-15T19:17:41.339Z"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:17:41.339Z",
+      "finishedAt": "2026-12-15T19:18:09.813Z"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "DONE",
+      "startedAt": "2026-12-15T19:18:09.813Z",
+      "detail": "No reliable confirmation detected",
+      "finishedAt": "2026-12-15T19:18:09.893Z"
+    }
+  ],
+  "createdAt": "2026-12-15T19:17:15.954Z",
+  "result": {
+    "homepageUrl": "https://www.lindsaychevrolet.com/",
+    "inventoryCandidates": [
+      "https://www.lindsaychevrolet.com/searchnew.aspx",
+      "https://www.lindsaychevrolet.com/chevy-dealership-woodbridge-va.html",
+      "https://www.lindsaychevrolet.com/searchnew.aspx?Year=2027,2026&Make=Chevrolet&ModelAndTrim=Silverado%201500!Equinox:LT!Trax:LT,2RS!Silverado%202500%20HD:LT,High%20Country!Silverado%203500%20HD:LT,High%20Country!Traverse!Tahoe!Suburban",
+      "https://www.lindsaychevrolet.com/searchnew.aspx?Year=2026&Make=CHEVROLET&Model=SILVERADO%201500",
+      "https://www.lindsaychevrolet.com/searchnew.aspx?Year=2027&Make=CHEVROLET&Model=EQUINOX&Trim=LT"
+    ],
+    "finalHomepageUrl": "https://www.lindsaychevrolet.com/",
+    "dealerName": "Lindsay Chevrolet",
+    "dealerZip": "22191",
+    "inventoryUrl": "https://www.lindsaychevrolet.com/chevy-dealership-woodbridge-va.html",
+    "vehicle": {
+      "title": "2026 Chevrolet Colorado LT",
+      "url": "https://www.lindsaychevrolet.com/new-Woodbridge-2026-Chevrolet-Colorado-LT-1GCPTCEK6T1118781",
+      "vin": "1GCPTCEK6T1118781",
+      "stockNumber": "Special",
+      "price": "$52,825",
+      "condition": "New"
+    },
+    "vehicleUrl": "https://www.lindsaychevrolet.com/new-Woodbridge-2026-Chevrolet-Colorado-LT-1GCPTCEK6T1118781",
+    "inquiry": {
+      "formFound": true,
+      "formDescription": "\"Confirm Availability\" with fields: firstName, lastName, email, phone, comments (score 115)",
+      "formLocation": "modal dialog on page",
+      "filledFields": [
+        {
+          "role": "firstName",
+          "name": "*First Name:",
+          "value": "Test"
+        },
+        {
+          "role": "lastName",
+          "name": "*Last Name:",
+          "value": "Lead"
+        },
+        {
+          "role": "email",
+          "name": "*Email:",
+          "value": "test@gmail.com"
+        },
+        {
+          "role": "phone",
+          "name": "*Phone:",
+          "value": "847-654-3210"
+        },
+        {
+          "role": "comments",
+          "name": "Comments:",
+          "value": "Hello, I am interested in this vehicle. Please confirm availability. (Automated test inquiry)"
+        }
+      ],
+      "missingRequiredFields": [],
+      "submitClicked": true,
+      "submissionRequests": [
+        {
+          "url": "https://www.lindsaychevrolet.com/api/lead/save/23454d3e-dc07-44f0-8d47-45671ea363c2",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "submissionState": "REQUEST_ACCEPTED",
+      "dryRun": false
+    },
+    "confirmation": {
+      "confirmed": false,
+      "evidence": [
+        {
+          "kind": "FORM_REPLACED",
+          "detail": "The inquiry form was hidden or replaced after submit",
+          "strong": false
+        },
+        {
+          "kind": "NETWORK_RESPONSE",
+          "detail": "POST https://www.lindsaychevrolet.com/api/lead/save/23454d3e-dc07-44f0-8d47-45671ea363c2 -> HTTP 200",
+          "strong": false
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/b1fb8307-0236-4b2a-bac2-2fc0b3d62f3f/01-homepage.png",
+      "takenAt": "2026-12-15T19:17:24.056Z"
+    },
+    {
+      "stage": "inventory",
+      "file": "02-inventory.png",
+      "url": "/artifacts/b1fb8307-0236-4b2a-bac2-2fc0b3d62f3f/02-inventory.png",
+      "takenAt": "2026-12-15T19:17:28.423Z"
+    },
+    {
+      "stage": "vehicle-details",
+      "file": "03-vehicle-details.png",
+      "url": "/artifacts/b1fb8307-0236-4b2a-bac2-2fc0b3d62f3f/03-vehicle-details.png",
+      "takenAt": "2026-12-15T19:17:33.742Z"
+    },
+    {
+      "stage": "form-filled",
+      "file": "04-form-filled.png",
+      "url": "/artifacts/b1fb8307-0236-4b2a-bac2-2fc0b3d62f3f/04-form-filled.png",
+      "takenAt": "2026-12-15T19:17:41.339Z"
+    },
+    {
+      "stage": "after-submit",
+      "file": "05-after-submit.png",
+      "url": "/artifacts/b1fb8307-0236-4b2a-bac2-2fc0b3d62f3f/05-after-submit.png",
+      "takenAt": "2026-12-15T19:18:09.893Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T19:17:16.134Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.lindsaychevrolet.com/"
+    },
+    {
+      "at": "2026-12-15T19:17:24.512Z",
+      "level": "info",
+      "message": "Dealer: Lindsay Chevrolet, ZIP: 22191"
+    },
+    {
+      "at": "2026-12-15T19:17:24.512Z",
+      "level": "info",
+      "message": "Stage: Discovering inventory"
+    },
+    {
+      "at": "2026-12-15T19:17:24.524Z",
+      "level": "info",
+      "message": "Found 249 links on homepage"
+    },
+    {
+      "at": "2026-12-15T19:17:24.529Z",
+      "level": "info",
+      "message": "Inventory candidates: https://www.lindsaychevrolet.com/searchnew.aspx (185), https://www.lindsaychevrolet.com/chevy-dealership-woodbridge-va.html (100), https://www.lindsaychevrolet.com/searchnew.aspx?Year=2027,2026&Make=Chevrolet&ModelAndTrim=Silverado%201500!Equinox:LT!Trax:LT,2RS!Silverado%202500%20HD:LT,High%20Country!Silverado%203500%20HD:LT,High%20Country!Traverse!Tahoe!Suburban (75), https://www.lindsaychevrolet.com/searchnew.aspx?Year=2026&Make=CHEVROLET&Model=SILVERADO%201500 (75), https://www.lindsaychevrolet.com/searchnew.aspx?Year=2027&Make=CHEVROLET&Model=EQUINOX&Trim=LT (75)"
+    },
+    {
+      "at": "2026-12-15T19:17:24.529Z",
+      "level": "info",
+      "message": "Trying inventory page https://www.lindsaychevrolet.com/searchnew.aspx (link, score 185)"
+    },
+    {
+      "at": "2026-12-15T19:17:28.317Z",
+      "level": "info",
+      "message": "Inventory page https://www.lindsaychevrolet.com/chevy-dealership-woodbridge-va.html lists 6 vehicle link(s)"
+    },
+    {
+      "at": "2026-12-15T19:17:28.423Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - 6 candidate(s)"
+    },
+    {
+      "at": "2026-12-15T19:17:28.424Z",
+      "level": "info",
+      "message": "Stage: Selecting vehicle - Vehicle 1: 2026 Chevrolet Colorado LT"
+    },
+    {
+      "at": "2026-12-15T19:17:28.424Z",
+      "level": "info",
+      "message": "Stage: Opening vehicle details - https://www.lindsaychevrolet.com/new-Woodbridge-2026-Chevrolet-Colorado-LT-1GCPTCEK6T1118781"
+    },
+    {
+      "at": "2026-12-15T19:17:33.742Z",
+      "level": "info",
+      "message": "Stage: Detecting inquiry form"
+    },
+    {
+      "at": "2026-12-15T19:17:39.807Z",
+      "level": "info",
+      "message": "Found 2 inquiry button(s): \"Confirm Availability\", \"Request More Info\""
+    },
+    {
+      "at": "2026-12-15T19:17:39.813Z",
+      "level": "info",
+      "message": "Clicking inquiry button \"Confirm Availability\""
+    },
+    {
+      "at": "2026-12-15T19:17:40.951Z",
+      "level": "info",
+      "message": "Inquiry form: \"Confirm Availability\" with fields: firstName, lastName, email, phone, comments (score 115) (modal dialog on page)"
+    },
+    {
+      "at": "2026-12-15T19:17:40.952Z",
+      "level": "info",
+      "message": "Stage: Filling inquiry"
+    },
+    {
+      "at": "2026-12-15T19:17:41.241Z",
+      "level": "info",
+      "message": "Filled 5 field(s)"
+    },
+    {
+      "at": "2026-12-15T19:17:41.339Z",
+      "level": "info",
+      "message": "Stage: Submitting inquiry"
+    },
+    {
+      "at": "2026-12-15T19:17:49.417Z",
+      "level": "warn",
+      "message": "Submit click failed (locator.click: Timeout 8000ms exceeded.); using the form's own submit once"
+    },
+    {
+      "at": "2026-12-15T19:18:09.813Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation"
+    },
+    {
+      "at": "2026-12-15T19:18:09.893Z",
+      "level": "info",
+      "message": "Stage: Verifying confirmation - No reliable confirmation detected"
+    },
+    {
+      "at": "2026-12-15T19:18:09.914Z",
+      "level": "info",
+      "message": "Finished with status COMPLETED / outcome NO_CONFIRMATION in 54.0s"
+    }
+  ],
+  "startedAt": "2026-12-15T19:17:15.954Z",
+  "outcome": "NO_CONFIRMATION",
+  "finishedAt": "2026-12-15T19:18:09.914Z",
+  "durationMs": 53956
+}

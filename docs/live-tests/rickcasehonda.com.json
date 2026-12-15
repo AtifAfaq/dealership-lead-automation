@@ -1,0 +1,97 @@
+{
+  "id": "9e40df1a-8b94-45be-b0f8-4ab936c22ef1",
+  "url": "https://www.rickcasehonda.com/",
+  "dryRun": false,
+  "status": "BLOCKED",
+  "stages": [
+    {
+      "key": "OPEN_HOMEPAGE",
+      "label": "Opening homepage",
+      "status": "FAILED",
+      "startedAt": "2026-12-15T19:21:04.805Z",
+      "detail": "https://www.rickcasehonda.com/"
+    },
+    {
+      "key": "DISCOVER_INVENTORY",
+      "label": "Discovering inventory",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "SELECT_VEHICLE",
+      "label": "Selecting vehicle",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "OPEN_VEHICLE_DETAILS",
+      "label": "Opening vehicle details",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "DETECT_FORM",
+      "label": "Detecting inquiry form",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "FILL_INQUIRY",
+      "label": "Filling inquiry",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "SUBMIT_INQUIRY",
+      "label": "Submitting inquiry",
+      "status": "SKIPPED"
+    },
+    {
+      "key": "VERIFY_CONFIRMATION",
+      "label": "Verifying confirmation",
+      "status": "SKIPPED"
+    }
+  ],
+  "createdAt": "2026-12-15T19:21:04.638Z",
+  "result": {
+    "homepageUrl": "https://www.rickcasehonda.com/",
+    "inventoryCandidates": [],
+    "finalHomepageUrl": "https://www.rickcasehonda.com/",
+    "blocker": {
+      "kind": "ACCESS_DENIED",
+      "detail": "Akamai access denied: \"Access Denied\"",
+      "url": "https://www.rickcasehonda.com/"
+    },
+    "error": "Akamai access denied: \"Access Denied\""
+  },
+  "screenshots": [
+    {
+      "stage": "homepage",
+      "file": "01-homepage.png",
+      "url": "/artifacts/9e40df1a-8b94-45be-b0f8-4ab936c22ef1/01-homepage.png",
+      "takenAt": "2026-12-15T19:21:05.686Z"
+    },
+    {
+      "stage": "failure",
+      "file": "02-failure.png",
+      "url": "/artifacts/9e40df1a-8b94-45be-b0f8-4ab936c22ef1/02-failure.png",
+      "takenAt": "2026-12-15T19:21:05.748Z"
+    }
+  ],
+  "logs": [
+    {
+      "at": "2026-12-15T19:21:04.805Z",
+      "level": "info",
+      "message": "Stage: Opening homepage - https://www.rickcasehonda.com/"
+    },
+    {
+      "at": "2026-12-15T19:21:05.748Z",
+      "level": "warn",
+      "message": "BLOCKED: Akamai access denied: \"Access Denied\""
+    },
+    {
+      "at": "2026-12-15T19:21:05.753Z",
+      "level": "info",
+      "message": "Finished with status BLOCKED / outcome BLOCKED in 1.1s"
+    }
+  ],
+  "startedAt": "2026-12-15T19:21:04.638Z",
+  "outcome": "BLOCKED",
+  "finishedAt": "2026-12-15T19:21:05.753Z",
+  "durationMs": 1110
+}
