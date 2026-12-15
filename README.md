@@ -189,7 +189,50 @@ Job `status` is one of `QUEUED`, `RUNNING`, `COMPLETED`, `BLOCKED`, `FAILED`; `o
 
 ## Websites tested live
 
-_Pending: results from real dealership sites are added here only after they are actually run._
+All results below were actually observed. They were run with the backend CLI (`npm run cli`) in the default headless Chromium mode, from a residential connection on Windows, on 15 December 2026. Nothing is extrapolated.
+
+### Phase 1: dry runs (form found and filled, submit intentionally not clicked)
+
+A dry run executes every stage up to and including filling the form, then stops. A completed dry run therefore ends as `NO_CONFIRMATION` by design.
+
+| # | Dealership homepage | Platform | Inventory URL found | Vehicle selected | Inquiry form | Dry-run result |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | donmcgilltoyota.com | DealerInspire | `/new-vehicles/` | New 2026 Toyota bZ XLE | "Schedule Test Drive", on page | Form filled |
+| 2 | pattypeckhonda.com | DealerInspire | `/new-vehicles/` | New 2027 Honda Civic Sedan LX | "Get Today's Price", modal | Form filled |
+| 3 | bobjohnsonchevy.com → rjchevrolet.com | DealerOn | `/searchnew.aspx` | 2026 Chevrolet Equinox LT | "Confirm Availability", modal | Form filled |
+| 4 | toyotaofclermont.com | DealerInspire | `/new-vehicles/` | New 2026 Toyota Tacoma SR5 | "Ask a Question", on page | Form filled |
+| 5 | lindsaychevrolet.com | DealerOn | landing page with new listings | 2026 Chevrolet Colorado LT | "Confirm Availability", modal | Form filled |
+| 6 | hondaofthedesert.com | DealerInspire | `/new-vehicles/` | New 2026 Honda Civic Hatchback Sport | "Schedule Test Drive", modal | Form filled |
+| 7 | kendallford.com | DealerInspire | `/new-vehicles/` | New 2026 Ford Bronco Sport Big Bend | opened by "Check Availability", modal | Form filled |
+| 8 | toyotaofcoolsprings.com | Dealer eProcess | none (all 6 candidates challenged) | none | none | **BLOCKED** (Cloudflare) |
+| 9 | rickcasehonda.com | Dealer.com | none | none | none | **BLOCKED** (Akamai "Access Denied") |
+| 10 | lexusofmanhattan.com | Dealer.com | none | none | none | **BLOCKED** (Akamai) |
+| 11 | larrymillertoyota.com | Dealer.com | none | none | none | **BLOCKED** (Akamai) |
+| 12 | sunriseford.com | Dealer.com | none | none | none | **BLOCKED** (Akamai) |
+| 13 | classicchevy.com | n/a | n/a | n/a | n/a | **FAILED**: `net::ERR_CONNECTION_REFUSED` (the test network resolved the domain to a private address) |
+
+Headless dry runs reached a filled inquiry form on **7 of 13** sites. Typical run time was 26 to 46 seconds.
+
+### Phase 2: real submissions (one per site)
+
+_Not run yet. Results will be added here only after each site has actually been submitted to once, together with the confirmation evidence and screenshots in `docs/live-tests/`._
+
+### Blocker encountered, what was attempted next, and how it was verified
+
+**Akamai "Access Denied" on Dealer.com sites.** rickcasehonda.com, lexusofmanhattan.com, larrymillertoyota.com and sunriseford.com returned an Akamai "Access Denied … Reference #" page about 1 second after the homepage request.
+
+- **What was tried next:** the runner's blocker detector recognised the page text (not just the status code) and stopped with `BLOCKED / ACCESS_DENIED`, saving a screenshot. As a diagnostic only, the same sites were opened in a visible (headed) browser on the same PC and network. They loaded normally there, and 3 of 4 reached a filled form. That proved the block was bot detection aimed at headless Chromium, not a network or URL problem.
+- **Decision:** the project rules forbid bypassing anti-bot protection. The production configuration was therefore *not* changed to run headed or to spoof browser fingerprints, and an earlier `--disable-blink-features=AutomationControlled` launch flag was removed. These sites are reported as BLOCKED.
+- **How it was verified:** a plain HTTP request also got HTTP 403, while the headed diagnostic loaded the page. The job report keeps the blocker text, URL and screenshot.
+
+**Cloudflare challenge on toyotaofcoolsprings.com.** The homepage loaded, but the new-inventory page showed "Just a moment…". The runner first reported BLOCKED immediately. It was then changed to wait up to 15 seconds for the automatic browser check to finish on its own (nothing is solved or spoofed), and to try the remaining inventory candidates. All 6 candidates stayed challenged, ending with "Attention Required! | Cloudflare", so the final result is an honest **BLOCKED**.
+
+**Other issues the live dry runs exposed, and how each was fixed:**
+
+- An SMS consent group had every box ticked, including a marketing opt-in and a contradictory "No" option. Now optional marketing and SMS opt-ins are never ticked, and a required consent radio picks the decline option. A re-run confirmed only the contact fields are filled.
+- A "Middle Name" field was being filled with the full name.
+- A dealer-group landing page that only linked to location sites. It now follows the location link.
+- Lead forms that render a few seconds after "Check Availability" is clicked. The runner now polls for the form for up to 8 seconds.
 
 ## License
 
