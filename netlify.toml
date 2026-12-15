@@ -1,0 +1,14 @@
+# Netlify builds the Angular app from the frontend/ folder.
+# Set API_BASE_URL in Netlify > Site configuration > Environment variables.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist/frontend/browser"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

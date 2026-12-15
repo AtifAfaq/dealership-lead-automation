@@ -1,0 +1,29 @@
+# Render Blueprint for the backend (Node + Playwright in Docker).
+# Chromium needs ~1 GB RAM: use at least the "starter" plan; free instances (512 MB) are too small.
+services:
+  - type: web
+    name: dealership-lead-automation-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false # e.g. https://your-site.netlify.app
+      - key: PUBLIC_BASE_URL
+        sync: false # e.g. https://dealership-lead-automation-api.onrender.com
+      - key: DATA_DIR
+        value: /data
+      - key: JOB_CONCURRENCY
+        value: "1"
+      - key: JOB_TIMEOUT_MS
+        value: "240000"
+      - key: JOB_RETENTION_HOURS
+        value: "72"
+      - key: BROWSER_BLOCK_HEAVY_RESOURCES
+        value: "false"

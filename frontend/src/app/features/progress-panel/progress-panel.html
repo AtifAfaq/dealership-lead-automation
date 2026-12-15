@@ -1,0 +1,46 @@
+<section class="card" aria-live="polite">
+  <header class="panel-head">
+    <div>
+      <p class="eyebrow">Processing</p>
+      <h2 class="url-title">{{ job().url }}</h2>
+    </div>
+    <app-status-badge [value]="job().status" />
+  </header>
+
+  <div class="progress" role="progressbar" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" [style.width.%]="progress()"></div>
+  </div>
+  <p class="current">
+    @if (job().status === 'QUEUED') {
+      Waiting in queue{{ job().queuePosition ? ' (position ' + job().queuePosition + ')' : '' }}…
+    } @else if (currentStage(); as stage) {
+      <span class="spinner" aria-hidden="true"></span> {{ stage.label }}…
+      @if (stage.detail) { <span class="muted">{{ stage.detail }}</span> }
+    }
+  </p>
+
+  <ol class="stages">
+    @for (stage of job().stages; track stage.key) {
+      <li class="stage" [attr.data-status]="stage.status">
+        <span class="stage-icon" aria-hidden="true"></span>
+        <span class="stage-label">{{ stage.label }}</span>
+        <span class="sr-only">{{ stage.status }}</span>
+      </li>
+    }
+  </ol>
+
+  @if (error()) {
+    <p class="error-text" role="alert">{{ error() }}</p>
+  }
+
+  @if (recentLogs().length) {
+    <details class="logs">
+      <summary>Live log</summary>
+      <ul>
+        @for (entry of recentLogs(); track entry.at + entry.message) {
+          <li [attr.data-level]="entry.level">{{ entry.message }}</li>
+        }
+      </ul>
+    </details>
+  }
+</section>

@@ -1,0 +1,94 @@
+<section class="card result" [attr.data-outcome]="outcomeKey()">
+  <header class="panel-head">
+    <div>
+      <p class="eyebrow">Result</p>
+      <h2>{{ copy().title }}</h2>
+      <p class="muted">{{ copy().body }}</p>
+    </div>
+    <app-status-badge [value]="outcomeKey()" />
+  </header>
+
+  @if (job().result.confirmation?.message; as message) {
+    <blockquote class="callout" [class.callout-success]="job().outcome === 'SUCCESS'">{{ message }}</blockquote>
+  }
+  @if (job().result.blocker; as blocker) {
+    <blockquote class="callout callout-warning"><strong>{{ blocker.kind }}</strong>: {{ blocker.detail }}</blockquote>
+  } @else if (job().result.error) {
+    <blockquote class="callout callout-warning">{{ job().result.error }}</blockquote>
+  }
+
+  <dl class="facts">
+    <dt>Final status</dt>
+    <dd>{{ job().status }} / {{ job().outcome }}</dd>
+    <dt>Dealership homepage</dt>
+    <dd><a [href]="job().url" target="_blank" rel="noopener">{{ job().url }}</a>
+      @if (job().result.dealerName) { <span class="muted">({{ job().result.dealerName }}{{ job().result.dealerZip ? ', ZIP ' + job().result.dealerZip : '' }})</span> }
+    </dd>
+    <dt>Inventory URL</dt>
+    <dd>
+      @if (job().result.inventoryUrl; as inv) { <a [href]="inv" target="_blank" rel="noopener">{{ inv }}</a> } @else { <span class="muted">Not found</span> }
+    </dd>
+    <dt>Selected vehicle</dt>
+    <dd>
+      @if (job().result.vehicle; as v) {
+        {{ v.title }}
+        @if (v.vin) { <span class="muted">VIN {{ v.vin }}</span> }
+        @if (v.price) { <span class="muted">{{ v.price }}</span> }
+      } @else { <span class="muted">None</span> }
+    </dd>
+    <dt>Vehicle details URL</dt>
+    <dd>
+      @if (job().result.vehicleUrl; as vdp) { <a [href]="vdp" target="_blank" rel="noopener">{{ vdp }}</a> } @else { <span class="muted">Not reached</span> }
+    </dd>
+    <dt>Inquiry form</dt>
+    <dd>
+      @if (job().result.inquiry; as inq) { {{ inq.formDescription }} <span class="muted">({{ inq.formLocation }})</span> } @else { <span class="muted">Not found</span> }
+    </dd>
+    <dt>Inquiry submission</dt>
+    <dd>{{ submissionLabel() }}</dd>
+    <dt>Execution time</dt>
+    <dd>{{ duration() }}</dd>
+  </dl>
+
+  @if (strongEvidence().length || otherEvidence().length) {
+    <h3>Verification evidence</h3>
+    <ul class="evidence">
+      @for (e of strongEvidence(); track e.kind + e.detail) {
+        <li data-strength="strong"><span class="tag">{{ e.kind }}</span> {{ e.detail }}</li>
+      }
+      @for (e of otherEvidence(); track e.kind + e.detail) {
+        <li><span class="tag">{{ e.kind }}</span> {{ e.detail }}</li>
+      }
+    </ul>
+  }
+
+  @if (job().result.inquiry?.filledFields?.length) {
+    <details>
+      <summary>Fields filled ({{ job().result.inquiry!.filledFields.length }})</summary>
+      <ul class="plain">
+        @for (f of job().result.inquiry!.filledFields; track $index) {
+          <li><span class="tag">{{ f.role }}</span> {{ f.name }}: {{ f.value }}</li>
+        }
+      </ul>
+    </details>
+  }
+
+  @if (job().screenshots.length) {
+    <h3>Screenshots</h3>
+    <div class="shots">
+      @for (shot of job().screenshots; track shot.file) {
+        <a class="shot" [href]="shot.url" target="_blank" rel="noopener">
+          <img [src]="shot.url" [alt]="'Screenshot: ' + shot.stage" loading="lazy" />
+          <span>{{ shot.stage }}</span>
+        </a>
+      }
+    </div>
+  }
+
+  <footer class="actions">
+    <button class="btn btn-primary" type="button" (click)="runAnother.emit()">Run another dealership</button>
+    @if (reportUrl()) {
+      <a class="btn btn-ghost" [href]="reportUrl()" target="_blank" rel="noopener">Download JSON report</a>
+    }
+  </footer>
+</section>

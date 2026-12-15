@@ -1,0 +1,40 @@
+<form class="card start-card" (submit)="submit($event)" novalidate>
+  <label class="field-label" for="dealer-url">Dealership homepage URL</label>
+  <div class="url-row">
+    <input
+      id="dealer-url"
+      class="url-input"
+      type="url"
+      inputmode="url"
+      autocomplete="url"
+      placeholder="https://www.exampledealer.com"
+      [value]="url()"
+      (input)="onInput($event)"
+      (blur)="touched.set(true)"
+      [attr.aria-invalid]="showError()"
+      aria-describedby="url-help url-error"
+      [disabled]="busy()"
+    />
+    <button class="btn btn-primary" type="submit" [disabled]="busy()">
+      @if (busy()) {
+        <span class="spinner" aria-hidden="true"></span> Starting…
+      } @else {
+        Start Automation
+      }
+    </button>
+  </div>
+  <p id="url-help" class="hint">Any dealership website. Nothing is hardcoded: inventory, vehicle and form are discovered automatically.</p>
+  @if (showError()) {
+    <p id="url-error" class="error-text" role="alert">{{ validation().error }}</p>
+  }
+  @if (serverError()) {
+    <p class="error-text" role="alert">{{ serverError() }}</p>
+  }
+  <label class="toggle">
+    <input type="checkbox" [checked]="dryRun()" (change)="onDryRun($event)" [disabled]="busy()" />
+    <span>Dry run: find and fill the form, but don't submit it</span>
+  </label>
+  <p class="hint subtle">
+    A real run sends one test inquiry (Test Lead, test&#64;gmail.com) to the dealership. Each dealership is only submitted once.
+  </p>
+</form>

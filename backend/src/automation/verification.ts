@@ -143,5 +143,8 @@ export async function verifySubmission(input: VerificationInput): Promise<Verifi
   }
 
   const list = [...evidence.values()];
+  // Report the most informative acknowledgement ("Thank you! Your request..." over "Thank you!").
+  const strongTexts = list.filter((e) => e.strong && e.kind === 'CONFIRMATION_TEXT').map((e) => e.detail);
+  if (strongTexts.length) message = strongTexts.sort((a, b) => b.length - a.length)[0];
   return { confirmed: list.some((e) => e.strong), message, evidence: list, captchaChallenge };
 }
