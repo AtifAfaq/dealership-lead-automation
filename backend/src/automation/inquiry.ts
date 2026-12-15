@@ -43,7 +43,9 @@ interface LocatedForm {
 
 /** Scans every frame for forms and returns the best inquiry form, if any. */
 export async function findBestForm(page: Page): Promise<LocatedForm | null> {
-  let best: LocatedForm | null = null;
+  // A visible form always wins over a hidden one (e.g. a hidden page form vs. a freshly opened modal).
+  let bestVisible: LocatedForm | null = null;
+  let bestHidden: LocatedForm | null = null;
   const frames = page.frames();
   for (let i = 0; i < frames.length; i++) {
     const frame = frames[i]!;
@@ -51,10 +53,13 @@ export async function findBestForm(page: Page): Promise<LocatedForm | null> {
     const forms = await scanFormsInFrame(frame, i);
     for (const form of forms) {
       const evaluation = evaluateForm(form);
-      if (!best || evaluation.score > best.evaluation.score) best = { frame, evaluation };
+      if (evaluation.score < MIN_FORM_SCORE) continue;
+      if (form.visible) {
+        if (!bestVisible || evaluation.score > bestVisible.evaluation.score) bestVisible = { frame, evaluation };
+      } else if (!bestHidden || evaluation.score > bestHidden.evaluation.score) bestHidden = { frame, evaluation };
     }
   }
-  return best && best.evaluation.score >= MIN_FORM_SCORE ? best : null;
+  return bestVisible ?? bestHidden;
 }
 
 /** Scrolls through the page so lazy-loaded forms and iframes render. */
@@ -102,7 +107,10 @@ export async function detectInquiryForm(ctx: AutomationContext): Promise<Located
   const { page } = ctx;
   await dismissOverlays(page);
   let located = await findBestForm(page);
-  if (located?.evaluation.form.visible) return located;
+  // A visible test-drive form needs a date/time; prefer "Check availability" style forms when buttons exist.
+  const isTestDrive = (l: LocatedForm | null) => !!l && /test drive/i.test(`${l.evaluation.form.heading} ${l.openedBy ?? ''}`);
+  if (located?.evaluation.form.visible && !isTestDrive(located)) return located;
+  const initial = located;
 
   await revealLazyContent(page);
   const inline = await findBestForm(page);
@@ -120,12 +128,18 @@ export async function detectInquiryForm(ctx: AutomationContext): Promise<Located
       }
       ctx.log(`Clicking inquiry button "${cta.text}"`);
       await cta.locator.scrollIntoViewIfNeeded().catch(() => undefined);
-      await cta.locator.click({ timeout: 4000 });
+      // Opening a form is harmless, so a covered button may be activated directly.
+      await cta.locator.click({ timeout: 4000 }).catch(async () => {
+        ctx.log(`Inquiry button "${cta.text}" is covered; activating it directly`, 'warn');
+        await cta.locator.evaluate((el) => (el as HTMLElement).click());
+      });
       // Modal forms and lead iframes can take several seconds to render.
       for (let wait = 0; wait < 8; wait++) {
         await sleep(1000);
         located = await findBestForm(page);
-        if (located?.evaluation.form.visible) return { ...located, openedBy: cta.text };
+        if (located?.evaluation.form.visible && located.evaluation.form.text !== initial?.evaluation.form.text) {
+          return { ...located, openedBy: cta.text };
+        }
       }
       if (page.url() !== vdpUrl) {
         await page.goBack({ waitUntil: 'domcontentloaded' }).catch(() => undefined);
@@ -137,6 +151,7 @@ export async function detectInquiryForm(ctx: AutomationContext): Promise<Located
       ctx.log(`Inquiry button "${cta.text}" did not open a form: ${errorMessage(error)}`, 'warn');
     }
   }
+  if (initial?.evaluation.form.visible) return (await findBestForm(page)) ?? initial;
   if (inline) {
     // A form exists but is collapsed or below the fold: bring it into view.
     const loc = inline.frame.locator(`[data-dla-form="${inline.evaluation.form.uid}"]`);
@@ -274,18 +289,49 @@ function carriesLead(request: Request): boolean {
   );
 }
 
-function chooseSubmit(evaluation: FormEvaluation): string | null {
-  const ranked = evaluation.form.submitUids
-    .filter((b) => !/(cancel|close|back|reset|clear|prev|previous|no thanks|×)/i.test(b.text))
-    .map((b) => ({
-      uid: b.uid,
-      score:
-        (b.type === 'submit' ? 20 : 0) +
-        (/(submit|send|request|get|check|confirm|contact|inquire|unlock|continue|go)\b/i.test(b.text) ? 15 : 0),
-    }))
-    .sort((a, b) => b.score - a.score);
-  return ranked[0]?.uid ?? null;
+/**
+ * Finds the form's submit button right before submitting (modals often render
+ * it late, or put it in a footer outside the <form>) and tags it.
+ */
+async function tagSubmitButton(frame: Frame, formUid: string): Promise<string | null> {
+  return frame
+    .evaluate((uid: string) => {
+      document.querySelectorAll('[data-dla-submit-final]').forEach((el) => el.removeAttribute('data-dla-submit-final'));
+      const root = document.querySelector(`[data-dla-form="${uid}"]`);
+      if (!root) return null;
+      const textOf = (el: Element) => ((el as HTMLElement).innerText || (el as HTMLInputElement).value || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+      const shown = (el: Element) => {
+        const r = (el as HTMLElement).getBoundingClientRect();
+        const st = getComputedStyle(el as HTMLElement);
+        return r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && st.display !== 'none';
+      };
+      const bad = /(cancel|close|back|reset|clear|prev|previous|no thanks|×|✕|search|chat|text us|call)/i;
+      const good = /(submit|send|request|get|check|confirm|contact|inquire|unlock|continue|go|schedule|reserve)/i;
+      const scopes: Element[] = [root];
+      const dialog = root.closest('[role="dialog"], [aria-modal="true"], .modal, [class*="modal" i]');
+      if (dialog) scopes.push(dialog);
+      if (root.id) document.querySelectorAll(`[form="${CSS.escape(root.id)}"]`).forEach((el) => scopes.push(el.parentElement ?? el));
+      let best: { el: Element; score: number; text: string } | null = null;
+      for (const scope of scopes) {
+        for (const el of Array.from(scope.querySelectorAll('button, input[type="submit"], input[type="button"], [role="button"], a[class*="submit" i], a[class*="btn" i]'))) {
+          if (!shown(el)) continue;
+          const text = textOf(el).slice(0, 60);
+          if (bad.test(text)) continue;
+          const type = (el.getAttribute('type') || '').toLowerCase();
+          const inside = root.contains(el);
+          const score = (type === 'submit' ? 20 : 0) + (good.test(text) ? 15 : 0) + (inside ? 10 : 0);
+          if (score < 15) continue;
+          if (!best || score > best.score) best = { el, score, text };
+        }
+        if (best && scope === root) break;
+      }
+      if (!best) return null;
+      best.el.setAttribute('data-dla-submit-final', '1');
+      return best.text || 'submit';
+    }, formUid)
+    .catch(() => null);
 }
+
 
 /**
  * Submits the form exactly once and verifies the result. The submit is never
@@ -306,11 +352,16 @@ export async function submitInquiry(
     throw new BlockedError('CAPTCHA', `The inquiry form requires solving a ${captcha}; automation stops here.`, page.url());
   }
 
-  const submitUid = chooseSubmit(evaluation);
+  const submitText = await tagSubmitButton(frame, evaluation.form.uid);
+  ctx.log(submitText ? `Submit button: "${submitText}"` : 'No submit button found near the form', submitText ? 'info' : 'warn');
   const before = await snapshotBeforeSubmit(page);
   const leadRequests: Array<{ url: string; method: string; status?: number }> = [];
   const onRequest = (request: Request) => {
     if (LEAD_REQUEST_EXCLUDE.test(request.url())) return;
+    // Third-party beacons (analytics, session replay) can contain form data too: only count
+    // requests to the dealer's own site or the form's host, or endpoints that look like lead APIs.
+    const sameHost = sameSite(request.url(), page.url()) || sameSite(request.url(), frame.url());
+    if (!sameHost && !/(lead|form|submit|contact|inquir|enquir|crm|adf)/i.test(new URL(request.url()).pathname)) return;
     // Keep requests that carry the lead's email/phone, plus classic full-page form posts.
     const nativeFormPost = request.method() !== 'GET' && request.resourceType() === 'document';
     if (!carriesLead(request) && !nativeFormPost) return;
@@ -329,19 +380,19 @@ export async function submitInquiry(
     await beforeSubmitHook();
     report.submitClicked = true;
     report.submissionState = 'SUBMIT_CLICKED';
-    if (submitUid) {
-      const button = frame.locator(`[data-dla-submit="${submitUid}"]`);
+    if (submitText) {
+      const button = frame.locator('[data-dla-submit-final="1"]').first();
       await button.scrollIntoViewIfNeeded().catch(() => undefined);
       try {
-        await button.click({ timeout: 8000 });
+        // trial: wait for actionability without clicking, so a timeout here never means a click happened.
+        await button.click({ timeout: 6000, trial: true });
+        await button.click({ timeout: 3000 });
       } catch (error) {
-        // The click did not happen (overlay, detached). Only if nothing was sent, submit the form element once.
+        // Something (sticky bar, chat bubble) covers the button, so the mouse click never happened.
+        // Activate the button itself once: this runs the site's own handlers (validation, reCAPTCHA).
         if (leadRequests.length > 0) throw error;
-        ctx.log(`Submit click failed (${errorMessage(error)}); using the form's own submit once`, 'warn');
-        await frame.locator(formSelector).evaluate((el) => {
-          if (el instanceof HTMLFormElement) el.requestSubmit();
-          else throw new Error('No <form> element to submit');
-        });
+        ctx.log(`Submit button is covered or not clickable (${errorMessage(error)}); activating it directly once`, 'warn');
+        await button.evaluate((el) => (el as HTMLElement).click());
       }
     } else {
       ctx.log('No submit button identified; submitting the form element', 'warn');
@@ -360,7 +411,11 @@ export async function submitInquiry(
       leadRequests: () => leadRequests,
     });
     report.submissionRequests = leadRequests.map((r) => ({ ...r }));
-    if (leadRequests.some((r) => r.status !== undefined && r.status < 400)) report.submissionState = 'REQUEST_ACCEPTED';
+    const validationFailed = verification.evidence.some((e) => e.kind === 'VALIDATION_ERROR');
+    if (validationFailed && !verification.confirmed) {
+      // The site rejected the input: a 200 for the page's own POST does not mean the lead was accepted.
+      report.submissionState = leadRequests.length > 0 ? 'REQUEST_SENT' : 'SUBMIT_CLICKED';
+    } else if (leadRequests.some((r) => r.status !== undefined && r.status < 400)) report.submissionState = 'REQUEST_ACCEPTED';
     else if (leadRequests.length > 0) report.submissionState = 'REQUEST_SENT';
     if (verification.confirmed) report.submissionState = 'CONFIRMED';
     return verification;

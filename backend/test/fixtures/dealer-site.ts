@@ -7,7 +7,7 @@ import express from 'express';
 import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
 
-export type Variant = 'modal-success' | 'no-confirmation' | 'iframe-thank-you-page' | 'captcha' | 'bot-wall';
+export type Variant = 'modal-success' | 'no-confirmation' | 'iframe-thank-you-page' | 'captcha' | 'bot-wall' | 'covered-footer-button' | 'captcha-error' | 'test-drive-first';
 
 export interface FixtureSite {
   url: string;
@@ -94,6 +94,26 @@ export async function startFixture(variant: Variant): Promise<FixtureSite> {
       formBlock = `<section>${leadForm('fetch-silent')}</section>`;
     } else if (variant === 'iframe-thank-you-page') {
       formBlock = `<iframe src="/lead-frame?vin=${VIN}" width="500" height="600"></iframe>`;
+    } else if (variant === 'covered-footer-button' || variant === 'captcha-error') {
+      // DealerOn/Gravity-style modal: the submit button sits in the modal footer outside the <form>,
+      // a sticky chat bubble covers it, and the thank-you is rendered inside a same-site iframe.
+      const onClick = variant === 'captcha-error'
+        ? "document.getElementById('msg').textContent = 'There is an error with the reCAPTCHA. Please try again.';"
+        : "fetch('/api/leads', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(Object.fromEntries(new FormData(document.getElementById('lf')).entries()))}).then(() => { document.getElementById('lf').style.display='none'; document.getElementById('ty').style.display='block'; });";
+      formBlock = `<button onclick="document.getElementById('m2').classList.add('open')">Confirm Availability</button>
+        <div id="m2" class="modal" role="dialog"><h2 class="modal-title">Confirm Availability</h2>
+          <form id="lf"><input name="first" placeholder="First Name"><input name="last" placeholder="Last Name">
+          <input name="email" placeholder="Email Address"><input name="phone" placeholder="Phone Number"></form>
+          <p id="msg"></p><iframe id="ty" style="display:none" width="400" height="120" src="/thanks-frame"></iframe>
+          <div class="modal-footer" style="position:relative"><button id="send" type="button" onclick="${onClick.replace(/"/g, '&quot;')}">Send</button>
+          <div class="chat-bubble" style="position:absolute;inset:-4px;z-index:5"></div></div>
+        </div>`;
+    } else if (variant === 'test-drive-first') {
+      formBlock = `<form><h3>Schedule Test Drive</h3><input name="fn" placeholder="First Name"><input name="ln" placeholder="Last Name">
+        <input name="em" placeholder="Email"><input name="ph" placeholder="Phone"><input name="date" type="date" required>
+        <button type="submit">Schedule</button></form>
+        <button onclick="document.getElementById('m3').classList.add('open')">Ask a Question</button>
+        <div id="m3" class="modal" role="dialog">${leadForm('fetch-thanks')}</div>`;
     } else if (variant === 'captcha') {
       formBlock = `<form action="/lead-post" method="post"><h3>Request More Info</h3>
         <input name="first_name" placeholder="First Name"><input name="last_name" placeholder="Last Name">
@@ -105,6 +125,7 @@ export async function startFixture(variant: Variant): Promise<FixtureSite> {
       <button>Value Your Trade</button>${formBlock}<p>Thank you for shopping with us.</p>`));
   });
 
+  app.get('/thanks-frame', (_req, res) => res.send('<html><body><h3>Thank You!</h3><p>An Experienced Internet Manager Will Contact You Shortly</p></body></html>'));
   app.get('/recaptcha/api2/anchor', (_req, res) => res.send('<div>I\'m not a robot</div>'));
 
   app.get('/lead-frame', (_req, res) => {

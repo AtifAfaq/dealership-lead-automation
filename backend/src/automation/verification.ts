@@ -24,7 +24,18 @@ const FALSE_POSITIVE = /(for visiting|stopping by|for shopping|how can (i|we) he
 const VALIDATION_PATTERNS = /(is required|required field|please (enter|provide|select|fill|complete|correct)|(invalid|not a valid|not valid|incorrect) (email|phone|zip|format|entry)|must be (a )?valid|this field)/i;
 const ERROR_PATTERNS = /(something went wrong|an error (has )?occurred|unable to (submit|send|process)|submission failed|failed to (submit|send)|please try again)/i;
 const CONFIRMATION_URL = /(thank|confirmation|confirm|success|submitted|complete)/i;
+const CAPTCHA_ERROR = /(captcha|recaptcha|hcaptcha).{0,60}(error|fail|invalid|try again|verify)|(error|fail|invalid).{0,40}captcha/i;
 const CHAT_FRAME = /(chat|messenger|gubagoo|activengage|carchat|podium|livechat|liveperson|drift|intercom|botpress|contactatonce)/i;
+
+function sameSiteFrame(frame: Frame, page: Page): boolean {
+  try {
+    const a = new URL(frame.url()).hostname.replace(/^www\./, '');
+    const b = new URL(page.url()).hostname.replace(/^www\./, '');
+    return a === b || a.endsWith(`.${b}`) || b.endsWith(`.${a}`);
+  } catch {
+    return frame.url() === 'about:blank' || frame.url().startsWith('about:srcdoc');
+  }
+}
 
 export interface PreSubmitSnapshot {
   url: string;
@@ -107,10 +118,15 @@ export async function verifySubmission(input: VerificationInput): Promise<Verifi
       const lines = await visibleLines(frame);
       for (const line of lines) {
         if (seen.has(line)) continue;
-        if (isConfirmationText(line)) {
-          const sameFrame = frame === formFrame || frame === page.mainFrame();
+        if (CAPTCHA_ERROR.test(line) && line.length < 200) {
+          // The site's own CAPTCHA rejected the submission: that is a blocker, not a missing confirmation.
+          captchaChallenge = `site reported a CAPTCHA failure: "${truncate(line, 120)}"`;
+          add({ kind: 'ERROR_TEXT', detail: truncate(line, 200), strong: false });
+        } else if (isConfirmationText(line)) {
+          // Same frame as the form, the main page, or a same-site frame (some platforms render the thank-you in an iframe).
+          const related = frame === formFrame || frame === page.mainFrame() || sameSiteFrame(frame, page);
           const corroborated = formGone || urlChanged || accepted.length > 0;
-          const strong = sameFrame && corroborated;
+          const strong = related && corroborated;
           add({ kind: 'CONFIRMATION_TEXT', detail: truncate(line, 240), strong });
           if (strong) message ??= truncate(line, 240);
         } else if (VALIDATION_PATTERNS.test(line) && line.length < 160) {
@@ -122,6 +138,7 @@ export async function verifySubmission(input: VerificationInput): Promise<Verifi
       }
     }
 
+    if (captchaChallenge) break;
     // A dedicated confirmation page whose text acknowledges the request is strong on its own.
     if (urlChanged && !message) {
       const ack = (await visibleLines(page.mainFrame())).find(isConfirmationText);

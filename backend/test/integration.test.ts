@@ -91,6 +91,26 @@ describe.skipIf(skip)('automation against fixture dealer sites', () => {
     expect(job.result.blocker?.kind).toBe('BOT_PROTECTION');
   });
 
+  it('finds a footer submit button outside the form, works around a covering overlay, and accepts a same-site iframe thank-you', async () => {
+    const { job, site } = await runJob('covered-footer-button');
+    expect(job.outcome, job.result.error ?? JSON.stringify(job.result.confirmation)).toBe('SUCCESS');
+    expect(site.leads).toHaveLength(1);
+    expect(job.result.confirmation?.message).toMatch(/contact you shortly|thank you/i);
+  });
+
+  it('reports BLOCKED when the site says its CAPTCHA rejected the submission', async () => {
+    const { job } = await runJob('captcha-error');
+    expect(job.outcome).toBe('BLOCKED');
+    expect(job.result.blocker?.kind).toBe('CAPTCHA');
+  });
+
+  it('prefers an inquiry form behind a button over a visible test-drive form', async () => {
+    const { job, site } = await runJob('test-drive-first');
+    expect(job.outcome, job.result.error).toBe('SUCCESS');
+    expect(job.result.inquiry?.formDescription).not.toMatch(/test drive/i);
+    expect(site.leads).toHaveLength(1);
+  });
+
   it('dry-run mode fills the form but never submits', async () => {
     const { job, site } = await runJob('modal-success', true);
     expect(site.leads).toHaveLength(0);
