@@ -1,0 +1,74 @@
+{
+  "info": {
+    "name": "Dealership Lead Automation (dry run only)",
+    "description": "Calls for the local backend. Every start request here uses \"dryRun\": true, so the form is filled but never submitted. Removing dryRun sends a REAL inquiry to the dealership. See docs/BACKEND_GUIDE.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "dealerUrl", "value": "https://www.example-dealer.com" },
+    { "key": "jobId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Root info",
+      "request": { "method": "GET", "url": "{{baseUrl}}/" }
+    },
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "Start job (DRY RUN)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('202 Accepted', () => pm.response.to.have.status(202));",
+              "const body = pm.response.json();",
+              "if (body.jobId) { pm.collectionVariables.set('jobId', body.jobId); console.log('Saved jobId', body.jobId); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "description": "Dry run: fills the inquiry form but never clicks submit. Do NOT remove \"dryRun\": true unless you intend to send a real inquiry to the dealer.",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"{{dealerUrl}}\",\n  \"dryRun\": true\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/automation/start"
+      }
+    },
+    {
+      "name": "Job status (poll)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/automation/status/{{jobId}}" }
+    },
+    {
+      "name": "Download report",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/automation/report/{{jobId}}" }
+    },
+    {
+      "name": "Recent jobs",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/automation/jobs" }
+    },
+    {
+      "name": "Error example: missing url (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"dryRun\": true\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/automation/start"
+      }
+    },
+    {
+      "name": "Error example: unknown job (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/automation/status/does-not-exist" }
+    }
+  ]
+}

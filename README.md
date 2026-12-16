@@ -28,6 +28,7 @@ frontend/  Angular app  ──POST /api/automation/start──▶  backend/  Exp
 - **Safety.** Each dealership is submitted only once (duplicate guard), and the submit is never retried. Honeypot fields and marketing opt-ins are left alone, and CAPTCHAs are never bypassed.
 
 More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): module map, every setting, and the API.
+New to the Node side? [docs/BACKEND_GUIDE.md](docs/BACKEND_GUIDE.md) explains every backend file in Angular terms and shows how to debug the API with VS Code and Postman.
 
 ## Technology stack
 
